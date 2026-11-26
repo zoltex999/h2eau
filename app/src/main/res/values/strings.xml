@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">H2eau</string>
+    <string name="brand">H2EAU</string>
+
+    <string name="nav_day">Jour</string>
+    <string name="nav_streak">Streak</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_shop">Boutique</string>
+    <string name="nav_profile">Profil</string>
+    <string name="chip_streak">Streak de %1$d jours</string>
+    <string name="chip_gems">%1$d gems</string>
+
+    <string name="day_left_label">ENCORE À BOIRE</string>
+    <string name="unit_ml">ml</string>
+    <string name="day_drunk_of">%1$s bu sur %2$s ml</string>
+    <string name="day_percent">%1$d %%</string>
+    <string name="day_next_reminder"> · rappel %1$s</string>
+    <string name="day_no_reminder"> · pas d’autre rappel</string>
+    <string name="day_goal_title">Objectif calculé</string>
+    <string name="day_goal_forced">Objectif fixé à la main</string>
+    <string name="day_goal_weight">%1$d kg</string>
+    <string name="day_goal_sport">%1$d min de sport</string>
+    <string name="day_goal_hot">journée chaude</string>
+    <string name="day_free">LIBRE</string>
+    <string name="day_added">+%1$s ml notés</string>
+    <string name="day_undo">Annuler</string>
+    <string name="day_overflow">Doucement. Plus d’un litre en une heure, je coupe les rappels pendant une heure.</string>
+    <string name="day_banner_notifications">Les notifications sont coupées. Sans elles, aucun rappel.</string>
+    <string name="day_banner_action">Activer</string>
+
+    <string name="error_empty">Il faut au moins 1 ml.</string>
+    <string name="error_too_much">Plus de 3 000 ml d’un coup ? Note-le en plusieurs fois.</string>
+    <string name="error_weight">Le poids doit être entre 30 et 250 kg.</string>
+    <string name="error_goal">L’objectif doit être entre 1 000 et 6 000 ml.</string>
+    <string name="error_container">Un contenant fait entre 50 et 3 000 ml.</string>
+    <string name="error_window">Il faut au moins 6 h entre le réveil et le coucher.</string>
+
+    <string name="sheet_free_title">Quantité libre</string>
+    <string name="sheet_type_title">Type de boisson</string>
+    <string name="sheet_long_title">Noter %1$s ml comme</string>
+    <string name="sheet_add">AJOUTER</string>
+    <string name="sheet_effective">compte pour %1$d %%</string>
+
+    <string name="streak_days_label">JOURS\nD’AFFILÉE</string>
+    <string name="streak_next_prefix">Prochain cap : </string>
+    <string name="streak_days_short">%1$d j</string>
+    <string name="streak_next_chest"> · coffre</string>
+    <string name="streak_all_caps">Tous les caps sont passés.</string>
+    <string name="streak_best">Record : %1$d j</string>
+    <string name="streak_freezes">Gels équipés : %1$d/2</string>
+
+    <string name="stats_week">Semaine</string>
+    <string name="stats_month">Mois</string>
+    <string name="stats_average">moy. %1$s ml</string>
+    <string name="stats_success">%1$d jours réussis sur %2$d</string>
+    <string name="stats_this_week">Cette semaine</string>
+    <string name="stats_this_month">Ce mois-ci</string>
+    <string name="stats_today">Aujourd’hui</string>
+    <string name="stats_empty">Rien de noté pour l’instant.</string>
+    <string name="stats_edit_title">Modifier la prise</string>
+    <string name="stats_edit_time">Heure</string>
+    <string name="stats_edit_volume">Volume (ml)</string>
+    <string name="stats_deleted">Prise supprimée</string>
+    <string name="stats_delete">Supprimer</string>
+
+    <string name="save">ENREGISTRER</string>
+    <string name="cancel">Annuler</string>
+    <string name="continue_label">CONTINUER</string>
+    <string name="claim">RÉCUPÉRER</string>
+
+    <string name="shop_chest_title">COFFRE DE STREAK</string>
+    <string name="shop_chest_progress">%1$d / 7 jours</string>
+    <string name="shop_chest_hint">Gems + chance de skin rare</string>
+    <string name="shop_chest_ready">Coffre prêt</string>
+    <string name="shop_chest_ready_hint">Touche pour l’ouvrir</string>
+    <string name="shop_freeze_title">Gel de streak</string>
+    <string name="shop_freeze_desc">Protège 1 jour raté · %1$d/2 équipés</string>
+    <string name="shop_skins">Skins</string>
+    <string name="shop_see_all">%1$d / 12 · voir tout</string>
+    <string name="shop_not_enough">Il te manque %1$d gems.</string>
+    <string name="shop_full">Tu as déjà 2 gels équipés.</string>
+    <string name="shop_bought">C’est à toi.</string>
+    <string name="shop_freeze_bought">Gel équipé.</string>
+
+    <string name="skins_title">SKINS</string>
+    <string name="skins_collection">Collection</string>
+    <string name="skins_count">%1$d / 12</string>
+    <string name="skin_equipped">Équipé</string>
+    <string name="skin_owned">Obtenu</string>
+    <string name="skin_chest">Coffre</string>
+    <string name="skin_streak_chest">Coffre %1$d j</string>
+    <string name="skin_streak">Streak %1$d j</string>
+
+    <string-array name="skin_names">
+        <item>Classique</item>
+        <item>Casquette</item>
+        <item>Bonnet</item>
+        <item>Noeud pap</item>
+        <item>Lunettes</item>
+        <item>Casque audio</item>
+        <item>Ninja</item>
+        <item>Pirate</item>
+        <item>Givre</item>
+        <item>Néon</item>
+        <item>Couronne</item>
+        <item>Ange</item>
+    </string-array>
+
+    <string-array name="rarity_names">
+        <item>Commun</item>
+        <item>Rare</item>
+        <item>Épique</item>
+        <item>Légendaire</item>
+    </string-array>
+
+    <string-array name="drink_names">
+        <item>Eau</item>
+        <item>Eau gazeuse</item>
+        <item>Thé</item>
+        <item>Café</item>
+        <item>Lait</item>
+        <item>Jus</item>
+        <item>Soda</item>
+    </string-array>
+
+    <string-array name="container_names">
+        <item>VERRE</item>
+        <item>BOUTEILLE</item>
+        <item>GOURDE</item>
+    </string-array>
+
+    <string-array name="weekday_initials">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+
+    <string name="profile_settings">Réglages</string>
+    <string name="settings_weight">Poids</string>
+    <string name="settings_kg">%1$d kg</string>
+    <string name="settings_wake">Réveil</string>
+    <string name="settings_bed">Coucher</string>
+    <string name="settings_containers">Contenants</string>
+    <string name="settings_goal">Objectif</string>
+    <string name="settings_goal_auto">Auto · %1$s ml</string>
+    <string name="settings_goal_forced">Forcé · %1$s ml</string>
+    <string name="settings_goal_auto_button">Auto</string>
+    <string name="settings_goal_force_button">Forcer</string>
+    <string name="settings_sport">Sport du jour</string>
+    <string name="settings_minutes">%1$d min</string>
+    <string name="settings_hot">Journée chaude</string>
+    <string name="settings_hot_desc">+400 ml pour aujourd’hui</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_sound">Son</string>
+    <string name="settings_vibration">Vibration</string>
+    <string name="settings_progress">Suivi permanent</string>
+    <string name="settings_progress_desc">Une notification fixe avec ce qu’il reste à boire. Android 16 uniquement.</string>
+    <string name="settings_progress_unavailable">Demande Android 16.</string>
+    <string name="settings_exact">Alarmes exactes</string>
+    <string name="settings_exact_on">Autorisées. Les rappels tombent à l’heure.</string>
+    <string name="settings_exact_off">Refusées. Les rappels peuvent arriver avec quelques minutes de retard. Touche pour autoriser.</string>
+    <string name="settings_battery">Batterie Samsung</string>
+    <string name="settings_battery_desc">Ouvre les réglages de H2eau, puis Batterie, et choisis « Non limité ».</string>
+    <string name="settings_reset">Réinitialiser</string>
+    <string name="settings_reset_desc">Efface tout et relance l’accueil.</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_test_sent">Une notification de chaque type vient de partir.</string>
+    <string name="reset_title">Tout effacer ?</string>
+    <string name="reset_body">Historique, streak, gems et skins seront supprimés. Impossible de revenir en arrière.</string>
+    <string name="reset_confirm">EFFACER</string>
+
+    <string name="onb_weight_title">Tu pèses combien ?</string>
+    <string name="onb_weight_body">Ça sert à calculer ton objectif. Rien ne quitte le téléphone.</string>
+    <string name="onb_sleep_title">Tes horaires</string>
+    <string name="onb_sleep_body">Les rappels restent entre ton réveil et une heure avant le coucher.</string>
+    <string name="onb_containers_title">Tes contenants</string>
+    <string name="onb_containers_body">Ce que tu remplis d’habitude. Tu pourras les changer dans le profil.</string>
+    <string name="onb_permissions_title">Les rappels</string>
+    <string name="onb_permissions_body">Pour que ta goutte puisse te relancer, H2eau doit pouvoir envoyer des notifications et sonner à l’heure.</string>
+    <string name="onb_notif_button">AUTORISER LES NOTIFICATIONS</string>
+    <string name="onb_notif_done">Notifications autorisées</string>
+    <string name="onb_exact_button">AUTORISER LES ALARMES EXACTES</string>
+    <string name="onb_exact_done">Alarmes exactes autorisées</string>
+    <string name="onb_samsung_title">Dernier détail</string>
+    <string name="onb_samsung_body">One UI endort les applis en arrière-plan. Ouvre les réglages de H2eau, puis Batterie, et choisis « Non limité ».</string>
+    <string name="onb_samsung_button">OUVRIR LES RÉGLAGES</string>
+    <string name="onb_next">CONTINUER</string>
+    <string name="onb_start">C’EST PARTI</string>
+    <string name="onb_goal_preview">Objectif : %1$s ml par jour</string>
+
+    <string name="event_goal_title">OBJECTIF\nATTEINT</string>
+    <string name="event_goal_body">Ta goutte est fière de toi. Streak : %1$s.</string>
+    <string name="event_milestone_title">%1$d JOURS</string>
+    <string name="event_milestone_body">D’affilée. Personne ne t’arrête.</string>
+    <string name="event_chest_label">COFFRE DE %1$d JOURS</string>
+    <string name="event_chest_closed">TOUCHE LE COFFRE</string>
+    <string name="event_chest_open">OUVERT</string>
+    <string name="event_gems">gems</string>
+    <string name="event_skin_new">Skin %1$s · nouveau</string>
+    <string name="event_freeze_title">STREAK\nSAUVÉE</string>
+    <string name="event_freeze_body">Un gel a fondu pour couvrir le jour raté. Streak : %1$s.</string>
+    <string name="event_lost_title">STREAK\nPERDUE</string>
+    <string name="event_lost_body">%1$s, envolés. On repart de zéro.</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+
+    <string name="channel_reminders">Rappels</string>
+    <string name="channel_reminders_desc">Les rappels pour boire dans la journée.</string>
+    <string name="channel_streak">Streak en danger</string>
+    <string name="channel_streak_desc">Le soir, quand ta streak risque de tomber.</string>
+    <string name="channel_rewards">Récompenses</string>
+    <string name="channel_rewards_desc">Objectif atteint, coffres prêts.</string>
+    <string name="channel_progress">Suivi</string>
+    <string name="channel_progress_desc">La notification fixe avec ce qu’il reste à boire.</string>
+
+    <string name="notif_action_add">+%1$s ml</string>
+    <string name="notif_action_snooze">Dans 15 min</string>
+    <string name="notif_confirm_title">+%1$s ml notés</string>
+    <string name="notif_confirm_body">Encore %1$s ml.</string>
+    <string name="notif_confirm_done">Objectif atteint. Bien joué.</string>
+    <string name="notif_progress_title">Encore %1$s ml</string>
+    <string name="notif_progress_text">%1$s bu sur %2$s ml</string>
+
+    <string-array name="notif_on_track_titles">
+        <item>C’est l’heure d’une gorgée.</item>
+        <item>Ta goutte a soif.</item>
+        <item>Petit verre ?</item>
+    </string-array>
+    <string-array name="notif_on_track_bodies">
+        <item>{suggere} ml et on n’en parle plus.</item>
+        <item>Un verre, ça prend 20 secondes.</item>
+        <item>Il reste {reste} ml pour aujourd’hui.</item>
+    </string-array>
+    <string-array name="notif_slightly_behind_titles">
+        <item>Ta goutte commence à craqueler.</item>
+        <item>On avait dit toutes les heures.</item>
+        <item>Tu bois de l’air ou quoi ?</item>
+    </string-array>
+    <string-array name="notif_slightly_behind_bodies">
+        <item>Encore {reste} ml. Un verre, là, tout de suite ?</item>
+        <item>Je dis ça, je dis rien.</item>
+        <item>{suggere} ml. Maintenant.</item>
+    </string-array>
+    <string-array name="notif_far_behind_titles">
+        <item>Elle sèche à vue d’œil.</item>
+        <item>Je ne vais pas te supplier.</item>
+        <item>Le Sahara t’envoie ses salutations.</item>
+    </string-array>
+    <string-array name="notif_far_behind_bodies">
+        <item>{reste} ml à rattraper et la journée file.</item>
+        <item>Bon si. Bois {suggere} ml s’il te plaît.</item>
+        <item>Il te reste {reste} ml.</item>
+    </string-array>
+    <string-array name="notif_streak_titles">
+        <item>Elle ne bouge plus.</item>
+        <item>{streak} jours. Pour {reste} ml.</item>
+        <item>Dernier appel.</item>
+    </string-array>
+    <string-array name="notif_streak_bodies">
+        <item>Ta streak de {streak} jours s’arrête à minuit. Il reste {reste} ml.</item>
+        <item>Tu vas vraiment lâcher maintenant ?</item>
+        <item>Après, c’est retour à zéro.</item>
+    </string-array>
+    <string-array name="notif_ignored_titles">
+        <item>Ces rappels n’ont pas l’air de marcher.</item>
+    </string-array>
+    <string-array name="notif_ignored_bodies">
+        <item>Je vais arrêter de t’en envoyer. Ou pas.</item>
+    </string-array>
+    <string-array name="notif_goal_titles">
+        <item>Objectif atteint.</item>
+    </string-array>
+    <string-array name="notif_goal_bodies">
+        <item>Ta goutte est fière de toi. Streak : {streak} jours.</item>
+    </string-array>
+    <string-array name="notif_chest_titles">
+        <item>Coffre prêt.</item>
+    </string-array>
+    <string-array name="notif_chest_bodies">
+        <item>7 jours d’affilée. Viens l’ouvrir.</item>
+    </string-array>
+
+    <string name="widget_small_desc">La goutte et ce qu’il reste à boire.</string>
+    <string name="widget_large_desc">La goutte, le restant et deux boutons pour noter un verre.</string>
+    <string name="widget_meta">%1$d %% · %2$d j</string>
+</resources>
