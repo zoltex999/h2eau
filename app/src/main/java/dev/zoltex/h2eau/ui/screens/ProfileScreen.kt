@@ -36,6 +36,7 @@ import dev.zoltex.h2eau.data.datastore.UserSettings
 import dev.zoltex.h2eau.data.repository.TodaySnapshot
 import dev.zoltex.h2eau.domain.formatMl
 import dev.zoltex.h2eau.domain.goal.Limits
+import dev.zoltex.h2eau.domain.mascotstate.MascotEmotes
 import dev.zoltex.h2eau.domain.rhythm.DayWindow
 import dev.zoltex.h2eau.ui.MainViewModel
 import dev.zoltex.h2eau.ui.components.AccentButton
@@ -91,6 +92,8 @@ fun ProfileScreen(viewModel: MainViewModel, today: TodaySnapshot?) {
         Mascot(
             skin = snapshot.inventory.equipped,
             mood = snapshot.mood,
+            sleepy = MascotEmotes.isSleepy(snapshot.settings.window, snapshot.now.hour * 60 + snapshot.now.minute),
+            emotes = true,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(170.dp),

@@ -66,6 +66,7 @@ import dev.zoltex.h2eau.R
 import dev.zoltex.h2eau.data.repository.TodaySnapshot
 import dev.zoltex.h2eau.domain.DrinkType
 import dev.zoltex.h2eau.domain.formatMl
+import dev.zoltex.h2eau.domain.mascotstate.MascotEmotes
 import dev.zoltex.h2eau.ui.MainViewModel
 import dev.zoltex.h2eau.ui.components.AccentButton
 import dev.zoltex.h2eau.ui.components.NumberField
@@ -121,6 +122,8 @@ fun DayScreen(viewModel: MainViewModel, today: TodaySnapshot?, reaction: Reactio
                     skin = snapshot.inventory.equipped,
                     mood = snapshot.mood,
                     reaction = reaction,
+                    sleepy = MascotEmotes.isSleepy(snapshot.settings.window, snapshot.now.hour * 60 + snapshot.now.minute),
+                    emotes = true,
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth(),

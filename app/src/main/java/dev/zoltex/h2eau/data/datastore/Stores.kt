@@ -114,6 +114,7 @@ data class RuntimeState(
     val suspendedUntil: Long? = null,
     val nextReminderAt: Long? = null,
     val pendingEvents: List<String> = emptyList(),
+    val lastWheelDate: String? = null,
 )
 
 class RuntimeStore(private val context: Context) {
@@ -125,6 +126,7 @@ class RuntimeStore(private val context: Context) {
         val SUSPENDED_UNTIL = longPreferencesKey("suspended_until")
         val NEXT_REMINDER = longPreferencesKey("next_reminder")
         val EVENTS = stringPreferencesKey("events")
+        val LAST_WHEEL = stringPreferencesKey("last_wheel")
     }
 
     val state: Flow<RuntimeState> = context.runtimeDataStore.data.map { it.read() }
@@ -146,6 +148,7 @@ class RuntimeStore(private val context: Context) {
         suspendedUntil = this[Keys.SUSPENDED_UNTIL],
         nextReminderAt = this[Keys.NEXT_REMINDER],
         pendingEvents = this[Keys.EVENTS]?.split("|")?.filter { it.isNotBlank() } ?: emptyList(),
+        lastWheelDate = this[Keys.LAST_WHEEL],
     )
 
     private fun MutablePreferences.write(state: RuntimeState) {
@@ -155,5 +158,6 @@ class RuntimeStore(private val context: Context) {
         state.suspendedUntil?.let { this[Keys.SUSPENDED_UNTIL] = it } ?: remove(Keys.SUSPENDED_UNTIL)
         state.nextReminderAt?.let { this[Keys.NEXT_REMINDER] = it } ?: remove(Keys.NEXT_REMINDER)
         this[Keys.EVENTS] = state.pendingEvents.joinToString("|")
+        state.lastWheelDate?.let { this[Keys.LAST_WHEEL] = it } ?: remove(Keys.LAST_WHEEL)
     }
 }

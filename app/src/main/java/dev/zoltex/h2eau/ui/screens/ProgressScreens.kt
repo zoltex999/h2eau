@@ -52,7 +52,10 @@ import dev.zoltex.h2eau.data.repository.DayRecord
 import dev.zoltex.h2eau.data.repository.TodaySnapshot
 import dev.zoltex.h2eau.domain.Intake
 import dev.zoltex.h2eau.domain.formatMl
+import dev.zoltex.h2eau.domain.stats.WeekComparison
 import dev.zoltex.h2eau.domain.streak.StreakEngine
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import dev.zoltex.h2eau.ui.MainViewModel
 import dev.zoltex.h2eau.ui.components.AccentButton
 import dev.zoltex.h2eau.ui.components.H2Dialog
@@ -233,6 +236,8 @@ fun StatsScreen(viewModel: MainViewModel, today: TodaySnapshot?) {
     val date = snapshot.date
     val from = if (mode == 0) date.with(DayOfWeek.MONDAY) else date.withDayOfMonth(1)
     val to = if (mode == 0) from.plusDays(6) else date.withDayOfMonth(date.lengthOfMonth())
+    val previousFrom = from.minusDays(7)
+    val previous by remember(previousFrom) { viewModel.records(previousFrom, previousFrom.plusDays(6)) }.collectAsStateWithLifecycle(emptyList())
     val records by remember(from, date) { viewModel.records(from, date) }.collectAsStateWithLifecycle(emptyList())
     val byDate = records.associateBy { it.date }
     val days = generateSequence(from) { it.plusDays(1) }.takeWhile { !it.isAfter(to) }.toList()
@@ -288,6 +293,55 @@ fun StatsScreen(viewModel: MainViewModel, today: TodaySnapshot?) {
             style = H2Type.Small,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
+        if (mode == 0) {
+            val previousAverage = previous.sumOf { it.effectiveTotalMl } / 7
+            val change = WeekComparison.change(average, previousAverage)
+            Spacer(Modifier.height(10.dp))
+            Column(
+                Modifier
+                    .padding(horizontal = 20.dp)
+                    .fillMaxWidth()
+                    .card(radius = 16.dp)
+                    .padding(14.dp),
+            ) {
+                if (change == null) {
+                    Text(stringResource(R.string.stats_no_last_week), style = H2Type.Small)
+                } else {
+                    val label = (if (change > 0) "+" else "") + "$change %"
+                    Text(
+                        stringResource(R.string.stats_vs_last_week, label),
+                        style = H2Type.BodyStrong.copy(color = if (change >= 0) H2Colors.Accent else H2Colors.White),
+                    )
+                    Text(stringResource(R.string.stats_days_vs, reached.take(elapsed).count { it }, previous.count { it.reached }), style = H2Type.Small)
+                }
+            }
+        }
+        Spacer(Modifier.height(22.dp))
+        Text(stringResource(R.string.stats_rhythm_title), style = H2Type.Body, modifier = Modifier.padding(horizontal = 20.dp))
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .size(width = 14.dp, height = 2.dp)
+                    .background(H2Colors.White.copy(alpha = 0.45f)),
+            )
+            Text(" " + stringResource(R.string.stats_rhythm_ideal), style = H2Type.Small)
+            Spacer(Modifier.width(14.dp))
+            Box(
+                Modifier
+                    .size(width = 14.dp, height = 3.dp)
+                    .background(H2Colors.Accent),
+            )
+            Text(" " + stringResource(R.string.stats_rhythm_you), style = H2Type.Small.copy(color = H2Colors.Accent))
+        }
+        Spacer(Modifier.height(8.dp))
+        RhythmChart(
+            snapshot = snapshot,
+            modifier = Modifier
+                .padding(horizontal = 20.dp)
+                .fillMaxWidth()
+                .height(150.dp),
+        )
         Spacer(Modifier.height(22.dp))
         Text(stringResource(R.string.stats_today), style = H2Type.Body, modifier = Modifier.padding(horizontal = 20.dp))
         Spacer(Modifier.height(6.dp))
@@ -342,6 +396,43 @@ private fun Bars(totals: List<Int>, reached: List<Boolean>, goal: Int, modifier:
             strokeWidth = 1.dp.toPx(),
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx())),
         )
+    }
+}
+
+@Composable
+private fun RhythmChart(snapshot: TodaySnapshot, modifier: Modifier) {
+    val window = snapshot.settings.window
+    val zone = ZoneId.systemDefault()
+    Canvas(modifier) {
+        val awake = window.awakeMinutes.toFloat()
+        val goal = snapshot.goal.totalMl
+        val top = maxOf(goal, snapshot.drunkMl) * 1.1f
+        if (top <= 0f) return@Canvas
+        fun offsetOf(minuteOfDay: Int) = Math.floorMod(minuteOfDay - window.wakeMinute, 1440).toFloat().coerceAtMost(awake)
+        fun x(minutes: Float) = size.width * minutes / awake
+        fun y(volume: Int) = size.height - size.height * volume / top
+        drawLine(H2Colors.BorderSoft, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+        drawLine(
+            color = H2Colors.White.copy(alpha = 0.45f),
+            start = Offset(0f, y(0)),
+            end = Offset(size.width, y(goal)),
+            strokeWidth = 2.dp.toPx(),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 5.dp.toPx())),
+        )
+        val intakes = snapshot.intakes.sortedBy { it.timestamp }
+        val path = Path().apply { moveTo(0f, y(0)) }
+        var total = 0
+        intakes.forEach { intake ->
+            val time = Instant.ofEpochMilli(intake.timestamp).atZone(zone).toLocalTime()
+            val px = x(offsetOf(time.hour * 60 + time.minute))
+            path.lineTo(px, y(total))
+            total += intake.effectiveMl
+            path.lineTo(px, y(total))
+        }
+        val nowX = x(offsetOf(snapshot.now.hour * 60 + snapshot.now.minute))
+        path.lineTo(nowX, y(total))
+        drawPath(path, H2Colors.Accent, style = Stroke(width = 3.dp.toPx()))
+        drawCircle(H2Colors.Accent, 5.dp.toPx(), Offset(nowX, y(total)))
     }
 }
 

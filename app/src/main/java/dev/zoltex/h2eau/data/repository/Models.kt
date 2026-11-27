@@ -11,6 +11,7 @@ import dev.zoltex.h2eau.domain.economy.ChestKind
 import dev.zoltex.h2eau.domain.economy.ChestReward
 import dev.zoltex.h2eau.domain.economy.DayFlags
 import dev.zoltex.h2eau.domain.economy.SkinId
+import dev.zoltex.h2eau.domain.economy.WheelReward
 import dev.zoltex.h2eau.domain.goal.GoalBreakdown
 import dev.zoltex.h2eau.domain.goal.GoalCalculator
 import dev.zoltex.h2eau.domain.goal.IntakeError
@@ -83,6 +84,8 @@ sealed interface AddResult {
 }
 
 data class OpenedChest(val kind: ChestKind, val reward: ChestReward)
+
+data class WheelSpin(val index: Int, val reward: WheelReward)
 
 data class TodaySnapshot(
     val now: LocalDateTime,

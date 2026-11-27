@@ -98,6 +98,7 @@ fun H2eauRoot(viewModel: MainViewModel, dayRequests: StateFlow<Long>) {
     val today by viewModel.today.collectAsStateWithLifecycle()
     val events by viewModel.events.collectAsStateWithLifecycle()
     val chest by viewModel.chest.collectAsStateWithLifecycle()
+    val wheel by viewModel.wheel.collectAsStateWithLifecycle()
     val dayRequest by dayRequests.collectAsStateWithLifecycle()
     var reaction by remember { mutableStateOf<Reaction?>(null) }
     var snack by remember { mutableStateOf<Snack?>(null) }
@@ -151,9 +152,11 @@ fun H2eauRoot(viewModel: MainViewModel, dayRequests: StateFlow<Long>) {
             EventLayer(
                 event = events.firstOrNull(),
                 chest = chest,
+                wheel = wheel,
                 today = today,
                 onDismissEvent = viewModel::dismissEvent,
                 onCloseChest = viewModel::closeChest,
+                onCloseWheel = viewModel::closeWheel,
             )
         }
     }

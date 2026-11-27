@@ -273,6 +273,32 @@ object PixelSprites {
         "....DDD.",
     )
 
+    val NOTE = listOf(
+        "...WW",
+        "...WL",
+        "...W.",
+        "...W.",
+        ".WWW.",
+        "WWWW.",
+        ".WW..",
+    )
+
+    val QUESTION = listOf(
+        ".WW.",
+        "W..W",
+        "...W",
+        "..W.",
+        "....",
+        "..W.",
+    )
+
+    val Z = listOf(
+        "WWWW",
+        "..W.",
+        ".W..",
+        "WWWW",
+    )
+
     val DROP = listOf(
         "..WW..",
         ".WAAW.",

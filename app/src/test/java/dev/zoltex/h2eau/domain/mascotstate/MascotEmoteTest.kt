@@ -17,6 +17,26 @@ class MascotEmoteTest {
     }
 
     @Test
+    fun sleepyFromOneHourBeforeBedUntilWake() {
+        assertTrue(MascotEmotes.isSleepy(day, 22 * 60 + 30))
+        assertTrue(MascotEmotes.isSleepy(day, 3 * 60))
+        assertFalse(MascotEmotes.isSleepy(day, 21 * 60))
+        assertFalse(MascotEmotes.isSleepy(day, 8 * 60))
+    }
+
+    @Test
+    fun sleepyWorksWhenBedtimeIsAfterMidnight() {
+        val late = DayWindow(9 * 60, 60)
+        assertTrue(MascotEmotes.isSleepy(late, 30))
+        assertFalse(MascotEmotes.isSleepy(late, 23 * 60 + 30))
+    }
+
+    @Test
+    fun sleepsLateInTheEvening() {
+        assertEquals(Emote.SLEEP, MascotEmotes.emote(MascotMood.DONE, day, 22 * 60 + 30))
+    }
+
+    @Test
     fun heartOnceTheGoalIsReached() {
         assertEquals(Emote.HEART, MascotEmotes.emote(MascotMood.DONE, day, 15 * 60))
     }

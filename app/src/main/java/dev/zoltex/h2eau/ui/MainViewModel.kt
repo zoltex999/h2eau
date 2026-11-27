@@ -15,6 +15,7 @@ import dev.zoltex.h2eau.data.repository.Inventory
 import dev.zoltex.h2eau.data.repository.OpenedChest
 import dev.zoltex.h2eau.data.repository.TodaySnapshot
 import dev.zoltex.h2eau.data.repository.Wallet
+import dev.zoltex.h2eau.data.repository.WheelSpin
 import dev.zoltex.h2eau.domain.DrinkType
 import dev.zoltex.h2eau.domain.Intake
 import dev.zoltex.h2eau.domain.economy.Economy
@@ -84,6 +85,19 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _chest = MutableStateFlow<OpenedChest?>(null)
     val chest: StateFlow<OpenedChest?> = _chest.asStateFlow()
+
+    val wheelAvailable: StateFlow<Boolean> = repository.wheelAvailable.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    private val _wheel = MutableStateFlow<WheelSpin?>(null)
+    val wheel: StateFlow<WheelSpin?> = _wheel.asStateFlow()
+
+    fun spinWheel() {
+        viewModelScope.launch { _wheel.value = repository.spinWheel() }
+    }
+
+    fun closeWheel() {
+        _wheel.value = null
+    }
 
     private val _effects = Channel<UiEffect>(Channel.BUFFERED)
     val effects: Flow<UiEffect> = _effects.receiveAsFlow()

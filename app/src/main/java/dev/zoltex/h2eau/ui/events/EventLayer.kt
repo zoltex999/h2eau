@@ -38,8 +38,21 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.zoltex.h2eau.data.repository.WheelSpin
+import dev.zoltex.h2eau.domain.economy.Wheel
+import dev.zoltex.h2eau.domain.economy.WheelPrize
 import dev.zoltex.h2eau.R
 import dev.zoltex.h2eau.data.repository.AppEvent
 import dev.zoltex.h2eau.data.repository.OpenedChest
@@ -67,18 +80,22 @@ import dev.zoltex.h2eau.ui.theme.H2Type
 import kotlinx.coroutines.delay
 
 private const val GOAL_SETTLE_MILLIS = 1_400L
+private const val WHEEL_SLICE = 45f
 
 @Composable
 fun EventLayer(
     event: AppEvent?,
     chest: OpenedChest?,
+    wheel: WheelSpin?,
     today: TodaySnapshot?,
     onDismissEvent: (AppEvent) -> Unit,
     onCloseChest: () -> Unit,
+    onCloseWheel: () -> Unit,
 ) {
     val skin = today?.inventory?.equipped ?: SkinId.CLASSIC
     when {
         chest != null -> key(chest) { ChestEvent(chest, onCloseChest) }
+        wheel != null -> key(wheel) { WheelEvent(wheel, onCloseWheel) }
         event != null -> key(event.encode()) {
             var visible by remember { mutableStateOf(event !is AppEvent.GoalReached) }
             LaunchedEffect(Unit) {
@@ -237,6 +254,86 @@ private fun ChestEvent(opened: OpenedChest, onClose: () -> Unit) {
         }
         Spacer(Modifier.weight(1f))
         AnimatedVisibility(revealed >= rewards, enter = fadeIn(tween(H2Motion.NORMAL)) + slideInVertically(tween(H2Motion.NORMAL)) { it }) {
+            AccentButton(stringResource(R.string.claim), Modifier.fillMaxWidth()) {
+                haptics.confirm()
+                onClose()
+            }
+        }
+    }
+}
+
+@Composable
+private fun WheelEvent(spin: WheelSpin, onClose: () -> Unit) {
+    val haptics = rememberHaptics()
+    val rotation = remember { Animatable(0f) }
+    var done by remember { mutableStateOf(false) }
+    val measurer = rememberTextMeasurer()
+    val freezeLabel = stringResource(R.string.wheel_freeze)
+    val labels = remember(freezeLabel) {
+        Wheel.SEGMENTS.mapIndexed { index, prize ->
+            val text = if (prize == WheelPrize.FREEZE) freezeLabel else prize.gems.toString()
+            val color = if (index % 2 == 0) H2Colors.Black else H2Colors.White
+            measurer.measure(text, H2Type.Number.copy(color = color))
+        }
+    }
+    LaunchedEffect(Unit) {
+        delay(H2Motion.ENTER.toLong())
+        val target = 360f * 6 - (spin.index * WHEEL_SLICE + WHEEL_SLICE / 2)
+        rotation.animateTo(target, tween(3_800, easing = FastOutSlowInEasing))
+        haptics.strong()
+        done = true
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { (rotation.value / WHEEL_SLICE).toInt() }.collect { haptics.light() }
+    }
+    EventFrame(onBack = { if (done) onClose() }) {
+        Text(stringResource(R.string.event_wheel_title), style = H2Type.Label)
+        Spacer(Modifier.height(16.dp))
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .padding(12.dp),
+        ) {
+            val radius = size.minDimension / 2f
+            val center = Offset(size.width / 2f, size.height / 2f)
+            rotate(rotation.value, center) {
+                Wheel.SEGMENTS.indices.forEach { index ->
+                    drawArc(
+                        color = if (index % 2 == 0) H2Colors.Accent else H2Colors.AccentDark,
+                        startAngle = -90f + index * WHEEL_SLICE,
+                        sweepAngle = WHEEL_SLICE,
+                        useCenter = true,
+                        topLeft = Offset(center.x - radius, center.y - radius),
+                        size = Size(radius * 2, radius * 2),
+                    )
+                    rotate(index * WHEEL_SLICE + WHEEL_SLICE / 2, center) {
+                        val layout = labels[index]
+                        drawText(layout, topLeft = Offset(center.x - layout.size.width / 2f, center.y - radius * 0.72f - layout.size.height / 2f))
+                    }
+                }
+            }
+            drawCircle(H2Colors.White, radius, center, style = Stroke(width = 3.dp.toPx()))
+            drawCircle(H2Colors.Black, radius * 0.16f, center)
+            drawCircle(H2Colors.White, radius * 0.16f, center, style = Stroke(width = 3.dp.toPx()))
+            val pointer = Path().apply {
+                moveTo(center.x - 14.dp.toPx(), center.y - radius - 10.dp.toPx())
+                lineTo(center.x + 14.dp.toPx(), center.y - radius - 10.dp.toPx())
+                lineTo(center.x, center.y - radius + 16.dp.toPx())
+                close()
+            }
+            drawPath(pointer, H2Colors.White)
+        }
+        Spacer(Modifier.height(8.dp))
+        AnimatedVisibility(done, enter = fadeIn(tween(H2Motion.NORMAL)) + slideInVertically(tween(H2Motion.NORMAL)) { it / 2 }) {
+            if (spin.reward.freeze) {
+                RewardRow(icon = { PixelGrid(PixelSprites.ICE, Modifier.size(32.dp)) }, title = stringResource(R.string.event_wheel_freeze), subtitle = stringResource(R.string.shop_freeze_title))
+            } else {
+                RewardRow(icon = { PixelGrid(PixelSprites.GEM, Modifier.size(28.dp)) }, title = "+${spin.reward.gems}", subtitle = stringResource(R.string.event_gems))
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        AnimatedVisibility(done, enter = fadeIn(tween(H2Motion.NORMAL)) + slideInVertically(tween(H2Motion.NORMAL)) { it }) {
             AccentButton(stringResource(R.string.claim), Modifier.fillMaxWidth()) {
                 haptics.confirm()
                 onClose()

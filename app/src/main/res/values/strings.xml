@@ -291,4 +291,17 @@
 
     <string name="widget_small_desc">La goutte et ce qu’il reste à boire.</string>
     <string name="widget_large_desc">Le réservoir, la goutte et ce qu’il reste à boire.</string>
+    <string name="shop_wheel_title">ROUE DU JOUR</string>
+    <string name="shop_wheel_desc">Un tour gratuit par jour.</string>
+    <string name="shop_wheel_spin">TOURNER</string>
+    <string name="shop_wheel_done">Reviens demain</string>
+    <string name="wheel_freeze">GEL</string>
+    <string name="event_wheel_title">ROUE DU JOUR</string>
+    <string name="event_wheel_freeze">Un gel de streak</string>
+    <string name="stats_rhythm_title">Ton rythme aujourd’hui</string>
+    <string name="stats_rhythm_ideal">idéal</string>
+    <string name="stats_rhythm_you">toi</string>
+    <string name="stats_vs_last_week">%1$s vs la semaine dernière</string>
+    <string name="stats_days_vs">%1$d jours réussis (semaine dernière : %2$d)</string>
+    <string name="stats_no_last_week">Pas encore de données sur la semaine dernière.</string>
 </resources>

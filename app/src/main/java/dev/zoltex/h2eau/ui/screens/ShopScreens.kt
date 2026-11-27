@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zoltex.h2eau.R
 import dev.zoltex.h2eau.data.repository.TodaySnapshot
 import dev.zoltex.h2eau.domain.economy.Economy
@@ -56,12 +57,18 @@ fun ShopScreen(viewModel: MainViewModel, today: TodaySnapshot?, onSeeAll: () -> 
     val haptics = rememberHaptics()
     val wallet = snapshot.wallet
     val ready = wallet.pendingChests.isNotEmpty()
+    val wheelAvailable by viewModel.wheelAvailable.collectAsStateWithLifecycle()
     Column(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState()),
     ) {
         TopBar(snapshot.streak, wallet.gems)
+        WheelCard(wheelAvailable) {
+            haptics.strong()
+            viewModel.spinWheel()
+        }
+        Spacer(Modifier.height(12.dp))
         Row(
             modifier = Modifier
                 .padding(horizontal = 20.dp)
@@ -144,6 +151,39 @@ fun ShopScreen(viewModel: MainViewModel, today: TodaySnapshot?, onSeeAll: () -> 
         Spacer(Modifier.height(8.dp))
         SkinGrid(viewModel, snapshot, SHOP_SKINS)
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun WheelCard(available: Boolean, onSpin: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 20.dp)
+            .fillMaxWidth()
+            .card(border = if (available) H2Colors.Accent else H2Colors.Border)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.shop_wheel_title), style = H2Type.Label)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.shop_wheel_desc), style = H2Type.Small)
+        }
+        if (available) {
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(H2Colors.Accent)
+                    .pressable(onClick = onSpin)
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(R.string.shop_wheel_spin), style = H2Type.Button.copy(fontSize = H2Type.Small.fontSize))
+            }
+        } else {
+            Text(stringResource(R.string.shop_wheel_done), style = H2Type.Small)
+        }
     }
 }
 

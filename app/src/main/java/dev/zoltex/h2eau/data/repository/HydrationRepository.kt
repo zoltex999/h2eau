@@ -14,6 +14,7 @@ import dev.zoltex.h2eau.domain.economy.DayFlags
 import dev.zoltex.h2eau.domain.economy.Economy
 import dev.zoltex.h2eau.domain.economy.Purchase
 import dev.zoltex.h2eau.domain.economy.SkinId
+import dev.zoltex.h2eau.domain.economy.Wheel
 import dev.zoltex.h2eau.domain.goal.GoalBreakdown
 import dev.zoltex.h2eau.domain.goal.GoalCalculator
 import dev.zoltex.h2eau.domain.goal.IntakeError
@@ -291,6 +292,19 @@ class HydrationRepository(
         walletDao.upsert(wallet.copy(gems = wallet.gems + reward.gems, pendingChests = wallet.pendingChests.drop(1)).toEntity())
         reward.skin?.let { inventoryDao.upsert(InventoryEntity(it.name, owned = true, equipped = false)) }
         OpenedChest(kind, reward)
+    }
+
+    val wheelAvailable: Flow<Boolean> = runtimeStore.state.map { it.lastWheelDate != today().toString() }
+
+    suspend fun spinWheel(random: Random = Random.Default): WheelSpin? = mutex.withLock {
+        val today = today().toString()
+        if (runtimeStore.current().lastWheelDate == today) return null
+        val wallet = currentWallet()
+        val index = Wheel.spin(random)
+        val reward = Wheel.reward(Wheel.SEGMENTS[index], wallet.freezes)
+        walletDao.upsert(wallet.copy(gems = wallet.gems + reward.gems, freezes = wallet.freezes + if (reward.freeze) 1 else 0).toEntity())
+        runtimeStore.update { it.copy(lastWheelDate = today) }
+        WheelSpin(index, reward)
     }
 
     suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {

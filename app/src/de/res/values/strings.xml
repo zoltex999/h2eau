@@ -291,4 +291,17 @@
 
     <string name="widget_small_desc">Dein Tropfen und was noch zu trinken ist.</string>
     <string name="widget_large_desc">Der Tank, dein Tropfen und was noch zu trinken ist.</string>
+    <string name="shop_wheel_title">GLÜCKSRAD</string>
+    <string name="shop_wheel_desc">Einmal gratis drehen pro Tag.</string>
+    <string name="shop_wheel_spin">DREHEN</string>
+    <string name="shop_wheel_done">Komm morgen wieder</string>
+    <string name="wheel_freeze">FREEZE</string>
+    <string name="event_wheel_title">GLÜCKSRAD</string>
+    <string name="event_wheel_freeze">Ein Streak-Freeze</string>
+    <string name="stats_rhythm_title">Dein Tempo heute</string>
+    <string name="stats_rhythm_ideal">ideal</string>
+    <string name="stats_rhythm_you">du</string>
+    <string name="stats_vs_last_week">%1$s ggü. letzter Woche</string>
+    <string name="stats_days_vs">%1$d Tage geschafft (letzte Woche: %2$d)</string>
+    <string name="stats_no_last_week">Noch keine Daten von letzter Woche.</string>
 </resources>

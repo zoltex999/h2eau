@@ -87,6 +87,19 @@ fun MascotStatic(look: MascotLook, modifier: Modifier = Modifier) {
 }
 
 private const val REACTION_FRESH_NANOS = 1_500_000_000L
+
+private val SLEEP_Z = MascotRenderer.grid(PixelSprites.Z).map { it.copy(color = PixelColor.LIGHT) }
+
+private fun emoteFor(mood: MascotMood): List<Px> {
+    val choices = when (mood) {
+        MascotMood.DONE -> listOf(PixelSprites.HEART, PixelSprites.NOTE)
+        MascotMood.NORMAL -> listOf(PixelSprites.NOTE, PixelSprites.HEART, PixelSprites.QUESTION)
+        else -> listOf(PixelSprites.ALERT, PixelSprites.QUESTION)
+    }
+    return MascotRenderer.grid(choices.random()).map { px ->
+        if (px.color == PixelColor.DARK) px.copy(color = PixelColor.WHITE) else px
+    }
+}
 private const val VIEW_TOP = -9
 private const val VIEW_ROWS = 23
 private const val VIEW_LEFT = -5
@@ -101,9 +114,30 @@ fun Mascot(
     modifier: Modifier = Modifier,
     reaction: Reaction? = null,
     locked: Boolean = false,
+    sleepy: Boolean = false,
+    emotes: Boolean = false,
 ) {
     val reduceMotion = LocalReduceMotion.current
     val infinite = rememberInfiniteTransition(label = "mascot")
+    val zzz by infinite.animateFloat(
+        initialValue = 0f,
+        targetValue = if (reduceMotion) 0f else 1f,
+        animationSpec = infiniteRepeatable(tween(2400, easing = LinearEasing)),
+        label = "zzz",
+    )
+    var bubble by remember { mutableStateOf<List<Px>?>(null) }
+    LaunchedEffect(emotes, sleepy, mood) {
+        bubble = null
+        if (!emotes || sleepy) return@LaunchedEffect
+        var wait = Random.nextLong(15_000, 45_000)
+        while (true) {
+            delay(wait)
+            bubble = emoteFor(mood)
+            delay(2_500)
+            bubble = null
+            wait = Random.nextLong(60_000, 180_000)
+        }
+    }
     val float by infinite.animateFloat(
         initialValue = 0f,
         targetValue = if (reduceMotion) 0f else 1f,
@@ -181,13 +215,14 @@ fun Mascot(
     val happy = happyUntil > now && reaction?.kind != ReactionKind.OVERFLOW
     val base = MascotLook.forMood(skin, mood)
     val face = when {
+        sleepy -> Face.TIRED
         happy -> Face.HAPPY
         blink && base.face != Face.KO -> Face.TIRED
         else -> base.face
     }
     val look = base.copy(
         face = face,
-        sweatRow = base.sweatRow?.let { floor(sweat).toInt() }?.takeIf { !happy },
+        sweatRow = base.sweatRow?.let { floor(sweat).toInt() }?.takeIf { !happy && !sleepy },
         locked = locked,
     )
     val pixels = remember(look) { MascotRenderer.render(look) }
@@ -199,6 +234,13 @@ fun Mascot(
         val dy = (float.roundToInt() + jump.value.roundToInt()) * cell
         val dx = shake.value.roundToInt() * cell
         drawPixels(pixels, cell, left + dx, top + dy, VIEW_TOP, VIEW_LEFT)
+        if (sleepy) {
+            repeat(3) { index ->
+                val phase = (zzz + index / 3f) % 1f
+                drawPixels(SLEEP_Z, cell, left + (10 + index * 2 - VIEW_LEFT) * cell, top + (-2 - (phase * 6).toInt() - VIEW_TOP) * cell, 0, 0, alpha = 1f - phase)
+            }
+        }
+        bubble?.let { drawPixels(it, cell, left + (10 - VIEW_LEFT) * cell, top + dy, 0, 0) }
         if (splash.value < 1f) {
             val t = splash.value * 3f
             SPLASH_SPEEDS.forEachIndexed { index, (vx, vy) ->
