@@ -33,7 +33,7 @@
     <string name="error_too_much">Plus de 3 000 ml d’un coup ? Note-le en plusieurs fois.</string>
     <string name="error_weight">Le poids doit être entre 30 et 250 kg.</string>
     <string name="error_goal">L’objectif doit être entre 1 000 et 6 000 ml.</string>
-    <string name="error_container">Un contenant fait entre 50 et 3 000 ml.</string>
+    <string name="error_container">Un contenant fait entre 10 et 3 000 ml.</string>
     <string name="error_window">Il faut au moins 6 h entre le réveil et le coucher.</string>
 
     <string name="sheet_free_title">Quantité libre</string>
@@ -290,5 +290,16 @@
 
     <string name="widget_small_desc">La goutte et ce qu’il reste à boire.</string>
     <string name="widget_large_desc">La goutte, le restant et deux boutons pour noter un verre.</string>
-    <string name="widget_meta">%1$d %% · %2$d j</string>
+    <string name="widget_percent">%1$d %%</string>
+    <string name="widget_left">ml à boire</string>
+    <string name="widget_done">Objectif atteint</string>
+    <string name="widget_countdown">%1$s avant minuit</string>
+    <string name="widget_hours">%1$d h %2$02d</string>
+    <string name="widget_minutes">%1$d min</string>
+    <string name="widget_msg_sleep">Elle dort encore. On se voit au réveil.</string>
+    <string name="widget_msg_done">C’est bon pour aujourd’hui. Elle est fière de toi.</string>
+    <string name="widget_msg_ok">Tu es dans le rythme, continue comme ça.</string>
+    <string name="widget_msg_tired">Elle a soif. Un verre ?</string>
+    <string name="widget_msg_cracked">Elle commence à craqueler. Bois un coup.</string>
+    <string name="widget_msg_melting">Elle fond. Vite, un verre !</string>
 </resources>

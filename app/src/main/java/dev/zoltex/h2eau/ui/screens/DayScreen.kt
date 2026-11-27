@@ -110,14 +110,21 @@ fun DayScreen(viewModel: MainViewModel, today: TodaySnapshot?, reaction: Reactio
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp, vertical = 8.dp),
         ) {
-            Tank(snapshot, reaction, Modifier.fillMaxHeight())
+            Tank(snapshot, Modifier.fillMaxHeight())
             Spacer(Modifier.width(8.dp))
             Column(
                 Modifier
                     .weight(1f)
                     .fillMaxHeight(),
-                verticalArrangement = Arrangement.Bottom,
             ) {
+                Mascot(
+                    skin = snapshot.inventory.equipped,
+                    mood = snapshot.mood,
+                    reaction = reaction,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                )
                 InfoPanel(snapshot)
             }
         }
@@ -216,7 +223,7 @@ private fun InfoPanel(snapshot: TodaySnapshot) {
 }
 
 @Composable
-private fun Tank(snapshot: TodaySnapshot, reaction: Reaction?, modifier: Modifier) {
+private fun Tank(snapshot: TodaySnapshot, modifier: Modifier) {
     val reduceMotion = LocalReduceMotion.current
     val level by animateFloatAsState(snapshot.waterLevel, spring(dampingRatio = 0.55f, stiffness = 120f), label = "level")
     val wave by rememberInfiniteTransition(label = "wave").animateFloat(
@@ -225,7 +232,6 @@ private fun Tank(snapshot: TodaySnapshot, reaction: Reaction?, modifier: Modifie
         animationSpec = infiniteRepeatable(tween(2200, easing = LinearEasing)),
         label = "phase",
     )
-    val density = LocalDensity.current
     val tankWidth = 120.dp
     BoxWithConstraints(modifier) {
         val height = maxHeight
@@ -248,19 +254,6 @@ private fun Tank(snapshot: TodaySnapshot, reaction: Reaction?, modifier: Modifie
                         drawRect(H2Colors.AccentLight, Offset(column * cell, top), Size(cell, cell))
                     }
                 }
-                val mascotHeight = 100.dp
-                val surfaceDp = height * (1f - level)
-                val maxTop = height - mascotHeight * 0.98f
-                val top = (surfaceDp - mascotHeight * 0.8f).coerceIn(0.dp, maxTop)
-                Mascot(
-                    skin = snapshot.inventory.equipped,
-                    mood = snapshot.mood,
-                    reaction = reaction,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .offset { IntOffset(0, with(density) { top.roundToPx() }) }
-                        .size(width = tankWidth - 8.dp, height = mascotHeight),
-                )
             }
             Graduations(snapshot, level, height)
         }

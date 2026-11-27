@@ -236,6 +236,43 @@ object PixelSprites {
         ".AAAAAA.",
     )
 
+    val FLAME = listOf(
+        "...D...",
+        "..DD...",
+        "..DAD..",
+        ".DAAD..",
+        ".DALAD.",
+        "DALLLAD",
+        ".DAAAD.",
+    )
+
+    val HEART = listOf(
+        ".DD.DD.",
+        "DAADLAD",
+        "DAAAAAD",
+        ".DAAAD.",
+        "..DAD..",
+        "...D...",
+    )
+
+    val ALERT = listOf(
+        "DD",
+        "DD",
+        "DD",
+        "DD",
+        "..",
+        "DD",
+    )
+
+    val SLEEP = listOf(
+        "DDD.....",
+        "..D.....",
+        ".D..DDD.",
+        "DDD...D.",
+        ".....D..",
+        "....DDD.",
+    )
+
     val DROP = listOf(
         "..WW..",
         ".WAAW.",

@@ -21,5 +21,11 @@ object Limits {
 
     fun isForcedGoalValid(goalMl: Int): Boolean = goalMl in MIN_FORCED_GOAL_ML..MAX_FORCED_GOAL_ML
 
-    fun isContainerValid(volumeMl: Int): Boolean = volumeMl in 50..MAX_INTAKE_ML
+    const val MIN_CONTAINER_ML = 10
+
+    fun isContainerValid(volumeMl: Int): Boolean = volumeMl in MIN_CONTAINER_ML..MAX_INTAKE_ML
+
+    fun nextContainer(volumeMl: Int): Int = (volumeMl + if (volumeMl < 100) 10 else 50).coerceAtMost(MAX_INTAKE_ML)
+
+    fun previousContainer(volumeMl: Int): Int = (volumeMl - if (volumeMl <= 100) 10 else 50).coerceAtLeast(MIN_CONTAINER_ML)
 }

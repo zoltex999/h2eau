@@ -7,7 +7,9 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.graphics.drawable.Icon
+import android.widget.RemoteViews
 import android.os.Build
 import android.text.SpannableString
 import android.text.Spanned
@@ -78,16 +80,27 @@ class NotificationFactory(private val context: Context) {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun base(channel: String, title: String, body: String, look: MascotLook) =
-        NotificationCompat.Builder(context, channel)
+    private fun content(layout: Int, title: String, body: String, mascot: Bitmap) =
+        RemoteViews(context.packageName, layout).apply {
+            setTextViewText(R.id.notif_title, title)
+            setTextViewText(R.id.notif_body, body)
+            setImageViewBitmap(R.id.notif_mascot, mascot)
+        }
+
+    private fun base(channel: String, title: String, body: String, look: MascotLook): NotificationCompat.Builder {
+        val mascot = MascotBitmap.render(look)
+        return NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_stat_drop)
             .setColor(ACCENT)
             .setContentTitle(accentTitle(title))
             .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setLargeIcon(MascotBitmap.render(look))
+            .setLargeIcon(mascot)
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(content(R.layout.notif_collapsed, title, body, mascot))
+            .setCustomBigContentView(content(R.layout.notif_expanded, title, body, mascot))
             .setContentIntent(openApp())
             .setAutoCancel(true)
+    }
 
     fun reminder(channel: String, title: String, body: String, look: MascotLook, containers: List<Int>): Notification =
         base(channel, title, body, look)

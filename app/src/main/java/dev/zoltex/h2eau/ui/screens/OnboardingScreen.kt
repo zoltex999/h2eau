@@ -171,8 +171,8 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                                 Spacer(Modifier.height(6.dp))
                                 Stepper(
                                     "${formatMl(value)} ml",
-                                    { set((value - 50).coerceAtLeast(50)) },
-                                    { set((value + 50).coerceAtMost(Limits.MAX_INTAKE_ML)) },
+                                    { set(Limits.previousContainer(value)) },
+                                    { set(Limits.nextContainer(value)) },
                                     Modifier.fillMaxWidth(),
                                 )
                                 Spacer(Modifier.height(12.dp))

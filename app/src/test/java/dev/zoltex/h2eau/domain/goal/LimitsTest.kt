@@ -29,6 +29,23 @@ class LimitsTest {
     }
 
     @Test
+    fun containersCanBeAsSmallAs10Ml() {
+        assertTrue(Limits.isContainerValid(10))
+        assertFalse(Limits.isContainerValid(9))
+        assertTrue(Limits.isContainerValid(3000))
+    }
+
+    @Test
+    fun containerStepIs10BelowTenCentilitersAnd50Above() {
+        assertEquals(20, Limits.nextContainer(10))
+        assertEquals(150, Limits.nextContainer(100))
+        assertEquals(90, Limits.previousContainer(100))
+        assertEquals(100, Limits.previousContainer(150))
+        assertEquals(10, Limits.previousContainer(10))
+        assertEquals(3000, Limits.nextContainer(3000))
+    }
+
+    @Test
     fun effectiveVolumeFollowsTheDrinkCoefficient() {
         assertEquals(450, DrinkType.COFFEE.effective(500))
         assertEquals(500, DrinkType.WATER.effective(500))
