@@ -291,6 +291,4 @@
 
     <string name="widget_small_desc">La goutte et ce qu’il reste à boire.</string>
     <string name="widget_large_desc">Le réservoir, la goutte et ce qu’il reste à boire.</string>
-    <string name="widget_left">ml à boire</string>
-    <string name="widget_done">Objectif atteint</string>
 </resources>

@@ -291,6 +291,4 @@
 
     <string name="widget_small_desc">Your drop and what’s left to drink.</string>
     <string name="widget_large_desc">The tank, your drop and what’s left to drink.</string>
-    <string name="widget_left">ml to drink</string>
-    <string name="widget_done">Goal reached</string>
 </resources>
