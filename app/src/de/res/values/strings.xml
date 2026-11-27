@@ -160,7 +160,7 @@
     <string name="settings_sound">Ton</string>
     <string name="settings_vibration">Vibration</string>
     <string name="settings_progress">Dauerhafte Anzeige</string>
-    <string name="settings_progress_desc">Eine feste Benachrichtigung mit dem, was noch zu trinken ist. Nur Android 16.</string>
+    <string name="settings_progress_desc">Eine feste Benachrichtigung mit dem, was noch zu trinken ist, auch auf dem Sperrbildschirm (Now Bar). Nur Android 16.</string>
     <string name="settings_progress_unavailable">Braucht Android 16.</string>
     <string name="settings_exact">Exakte Wecker</string>
     <string name="settings_exact_on">Erlaubt. Die Erinnerungen kommen pünktlich.</string>

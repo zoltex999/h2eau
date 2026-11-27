@@ -160,7 +160,7 @@
     <string name="settings_sound">Son</string>
     <string name="settings_vibration">Vibration</string>
     <string name="settings_progress">Suivi permanent</string>
-    <string name="settings_progress_desc">Une notification fixe avec ce qu’il reste à boire. Android 16 uniquement.</string>
+    <string name="settings_progress_desc">Une notification fixe avec ce qu’il reste à boire, visible aussi sur l’écran de verrouillage (Now Bar). Android 16 uniquement.</string>
     <string name="settings_progress_unavailable">Demande Android 16.</string>
     <string name="settings_exact">Alarmes exactes</string>
     <string name="settings_exact_on">Autorisées. Les rappels tombent à l’heure.</string>

@@ -143,6 +143,8 @@ class NotificationFactory(private val context: Context) {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setStyle(style)
+            .setRequestPromotedOngoing(true)
+            .setShortCriticalText("${formatMl(snapshot.remainingMl)} ${context.getString(R.string.unit_ml)}")
             .build()
     }
 

@@ -160,7 +160,7 @@
     <string name="settings_sound">Sound</string>
     <string name="settings_vibration">Vibration</string>
     <string name="settings_progress">Live tracker</string>
-    <string name="settings_progress_desc">A pinned notification showing what’s left to drink. Android 16 only.</string>
+    <string name="settings_progress_desc">A pinned notification with what’s left to drink, also shown on the lock screen (Now Bar). Android 16 only.</string>
     <string name="settings_progress_unavailable">Needs Android 16.</string>
     <string name="settings_exact">Exact alarms</string>
     <string name="settings_exact_on">Allowed. Reminders arrive on time.</string>
