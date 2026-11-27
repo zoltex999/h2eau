@@ -25,13 +25,13 @@ class MessagePickerTest {
 
     @Test
     fun fillsAllPlaceholders() {
-        val text = MessagePicker.fill("{streak} jours. Pour {reste} ml, {suggere} ml", rest = 1450, streak = 12, suggested = 250)
+        val text = MessagePicker.fill("{streakDays}. Pour {reste} ml, {suggere} ml", rest = 1450, streakDays = "12 jours", suggested = 250)
         assertEquals("12 jours. Pour 1 450 ml, 250 ml", text)
     }
 
     @Test
     fun oneDayStreakIsSingular() {
-        assertEquals("Ta streak de 1 jour", MessagePicker.fill("Ta streak de {streak} jours", 0, 1, 0))
+        assertEquals("Streak: 1 day", MessagePicker.fill("Streak: {streakDays}", rest = 0, streakDays = "1 day", suggested = 0))
     }
 
     @Test

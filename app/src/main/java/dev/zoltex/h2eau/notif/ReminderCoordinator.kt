@@ -2,6 +2,7 @@ package dev.zoltex.h2eau.notif
 
 import android.content.Context
 import android.os.Build
+import dev.zoltex.h2eau.R
 import dev.zoltex.h2eau.data.datastore.RuntimeState
 import dev.zoltex.h2eau.data.repository.HydrationRepository
 import dev.zoltex.h2eau.data.repository.TodaySnapshot
@@ -29,6 +30,8 @@ class ReminderCoordinator(
     private val factory: NotificationFactory,
     private val feedback: Feedback,
 ) {
+
+    private fun days(count: Int): String = context.resources.getQuantityString(R.plurals.days, count, count)
 
     private fun toMillis(time: LocalDateTime): Long = time.atZone(repository.zone()).toInstant().toEpochMilli()
 
@@ -122,8 +125,8 @@ class ReminderCoordinator(
             id,
             factory.reminder(
                 channel = channel,
-                title = MessagePicker.fill(titles[index], snapshot.remainingMl, snapshot.streak, suggested),
-                body = MessagePicker.fill(bodies[index], snapshot.remainingMl, snapshot.streak, suggested),
+                title = MessagePicker.fill(titles[index], snapshot.remainingMl, days(snapshot.streak), suggested),
+                body = MessagePicker.fill(bodies[index], snapshot.remainingMl, days(snapshot.streak), suggested),
                 look = MascotLook.forMood(snapshot.inventory.equipped, snapshot.mood),
                 containers = snapshot.settings.containers,
             ),
@@ -152,8 +155,8 @@ class ReminderCoordinator(
         return factory.post(
             id,
             factory.reward(
-                title = MessagePicker.fill(title, snapshot.remainingMl, snapshot.streak, 0),
-                body = MessagePicker.fill(body, snapshot.remainingMl, snapshot.streak, 0),
+                title = MessagePicker.fill(title, snapshot.remainingMl, days(snapshot.streak), 0),
+                body = MessagePicker.fill(body, snapshot.remainingMl, days(snapshot.streak), 0),
                 look = MascotLook(snapshot.inventory.equipped, Face.HAPPY),
             ),
         )

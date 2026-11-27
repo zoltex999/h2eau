@@ -79,7 +79,6 @@ import kotlin.math.roundToInt
 
 private enum class DayStatus { REACHED, TODAY, FROZEN, MISSED, FUTURE }
 
-private val MONTH = DateTimeFormatter.ofPattern("LLLL yyyy", Locale.FRENCH)
 private val TIME = DateTimeFormatter.ofPattern("HH:mm")
 
 private fun status(day: LocalDate, snapshot: TodaySnapshot, records: Map<LocalDate, DayRecord>): DayStatus = when {
@@ -158,7 +157,8 @@ fun StreakScreen(viewModel: MainViewModel, today: TodaySnapshot?) {
                 .card()
                 .padding(14.dp),
         ) {
-            Text(date.format(MONTH).replaceFirstChar { it.titlecase(Locale.FRENCH) }, style = H2Type.BodyStrong)
+            val locale = Locale.forLanguageTag(stringResource(R.string.app_locale))
+            Text(date.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale)).replaceFirstChar { it.titlecase(locale) }, style = H2Type.BodyStrong)
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth()) {
                 initials.forEach { Text(it, style = H2Type.Small, textAlign = TextAlign.Center, modifier = Modifier.weight(1f)) }

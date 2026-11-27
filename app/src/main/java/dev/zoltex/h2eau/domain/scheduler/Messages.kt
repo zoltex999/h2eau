@@ -36,10 +36,9 @@ object MessagePicker {
 
     fun indexOf(key: String): Int = key.substringAfter(":").toIntOrNull() ?: 0
 
-    fun fill(template: String, rest: Int, streak: Int, suggested: Int): String =
+    fun fill(template: String, rest: Int, streakDays: String, suggested: Int): String =
         template
-            .replace("{streak} jours", if (streak == 1) "1 jour" else "$streak jours")
             .replace("{reste}", formatMl(rest))
-            .replace("{streak}", streak.toString())
+            .replace("{streakDays}", streakDays)
             .replace("{suggere}", formatMl(suggested))
 }

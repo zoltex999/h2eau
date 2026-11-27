@@ -43,19 +43,25 @@ object WidgetArt {
         return bitmap
     }
 
-    fun flame(lit: Boolean, cell: Int = 6): Bitmap {
-        val rows = PixelSprites.FLAME
-        val bitmap = Bitmap.createBitmap(rows[0].length * cell, rows.size * cell, Bitmap.Config.ARGB_8888)
-        val pixels = MascotRenderer.grid(rows).map { px ->
-            px.copy(
-                color = when {
-                    !lit -> MascotRenderer.locked(px.color)
-                    px.color == PixelColor.ACCENT -> PixelColor.WHITE
-                    else -> px.color
-                },
-            )
+    fun tank(level: Float, cell: Int = 12): Bitmap {
+        val columns = 9
+        val rows = 20
+        val bitmap = Bitmap.createBitmap(columns * cell, rows * cell, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val radius = cell * 3f
+        canvas.drawRoundRect(0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat(), radius, radius, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = PixelColor.WHITE.argb })
+        val inner = 1 until columns - 1
+        val bottom = rows - 2
+        val surface = 1 + kotlin.math.round((bottom - 1) * (1f - level.coerceIn(0f, 1f))).toInt()
+        if (level <= 0f) return bitmap
+        val water = buildList {
+            for (col in inner) {
+                val crest = if (col % 3 == 0) surface + 1 else surface
+                add(Px(crest, col, PixelColor.LIGHT))
+                for (row in crest + 1..bottom) add(Px(row, col, PixelColor.ACCENT))
+            }
         }
-        draw(Canvas(bitmap), pixels, cell, 0, 0)
+        draw(canvas, water, cell, 0, 0)
         return bitmap
     }
 

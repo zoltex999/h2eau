@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">H2eau</string>
+    <string name="app_locale" translatable="false">fr</string>
     <string name="brand">H2EAU</string>
 
     <string name="nav_day">Jour</string>
@@ -261,11 +262,11 @@
     </string-array>
     <string-array name="notif_streak_titles">
         <item>Elle ne bouge plus.</item>
-        <item>{streak} jours. Pour {reste} ml.</item>
+        <item>{streakDays}. Pour {reste} ml.</item>
         <item>Dernier appel.</item>
     </string-array>
     <string-array name="notif_streak_bodies">
-        <item>Ta streak de {streak} jours s’arrête à minuit. Il reste {reste} ml.</item>
+        <item>Ta streak de {streakDays} s’arrête à minuit. Il reste {reste} ml.</item>
         <item>Tu vas vraiment lâcher maintenant ?</item>
         <item>Après, c’est retour à zéro.</item>
     </string-array>
@@ -279,7 +280,7 @@
         <item>Objectif atteint.</item>
     </string-array>
     <string-array name="notif_goal_bodies">
-        <item>Ta goutte est fière de toi. Streak : {streak} jours.</item>
+        <item>Ta goutte est fière de toi. Streak : {streakDays}.</item>
     </string-array>
     <string-array name="notif_chest_titles">
         <item>Coffre prêt.</item>
@@ -289,17 +290,7 @@
     </string-array>
 
     <string name="widget_small_desc">La goutte et ce qu’il reste à boire.</string>
-    <string name="widget_large_desc">La goutte, le restant et deux boutons pour noter un verre.</string>
-    <string name="widget_percent">%1$d %%</string>
+    <string name="widget_large_desc">Le réservoir, la goutte et ce qu’il reste à boire.</string>
     <string name="widget_left">ml à boire</string>
     <string name="widget_done">Objectif atteint</string>
-    <string name="widget_countdown">%1$s avant minuit</string>
-    <string name="widget_hours">%1$d h %2$02d</string>
-    <string name="widget_minutes">%1$d min</string>
-    <string name="widget_msg_sleep">Elle dort encore. On se voit au réveil.</string>
-    <string name="widget_msg_done">C’est bon pour aujourd’hui. Elle est fière de toi.</string>
-    <string name="widget_msg_ok">Tu es dans le rythme, continue comme ça.</string>
-    <string name="widget_msg_tired">Elle a soif. Un verre ?</string>
-    <string name="widget_msg_cracked">Elle commence à craqueler. Bois un coup.</string>
-    <string name="widget_msg_melting">Elle fond. Vite, un verre !</string>
 </resources>

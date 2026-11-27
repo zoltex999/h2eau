@@ -8,11 +8,15 @@ Il faut un JDK 17 ou plus et le SDK Android (plateformes 36 et 37.2). Depuis la 
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot"
-.\gradlew.bat clean testDebugUnitTest assembleDebug
-Copy-Item app\build\outputs\apk\debug\app-debug.apk H2eau.apk -Force
+.\gradlew.bat clean testFrDebugUnitTest assembleFrDebug assembleEnDebug assembleDeDebug
+Copy-Item app\build\outputs\apk\fr\debug\app-fr-debug.apk H2eau.apk -Force
+Copy-Item app\build\outputs\apk\en\debug\app-en-debug.apk H2eau-EN.apk -Force
+Copy-Item app\build\outputs\apk\de\debug\app-de-debug.apk H2eau-DE.apk -Force
 ```
 
 La première ligne n'est utile que si `JAVA_HOME` pointe vers un JDK incomplet.
+
+Trois versions séparées : `H2eau.apk` (français), `H2eau-EN.apk` (anglais) et `H2eau-DE.apk` (allemand). Chacune a son propre identifiant, elles peuvent donc être installées côte à côte.
 
 ## Installation manuelle
 
@@ -27,5 +31,5 @@ Au premier lancement, accepte les notifications et les alarmes exactes, puis pas
 Les tests JVM de la logique (objectif, rythme, mascotte, planification des rappels, streak, économie, grilles pixel) sont dans `app/src/test` :
 
 ```powershell
-.\gradlew.bat testDebugUnitTest
+.\gradlew.bat testFrDebugUnitTest
 ```

@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">H2eau</string>
+    <string name="app_locale" translatable="false">en</string>
+    <string name="brand">H2EAU</string>
+
+    <string name="nav_day">Today</string>
+    <string name="nav_streak">Streak</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_profile">Profile</string>
+    <string name="chip_streak">%1$d-day streak</string>
+    <string name="chip_gems">%1$d gems</string>
+
+    <string name="day_left_label">STILL TO DRINK</string>
+    <string name="unit_ml">ml</string>
+    <string name="day_drunk_of">%1$s drunk of %2$s ml</string>
+    <string name="day_percent">%1$d%%</string>
+    <string name="day_next_reminder"> · reminder %1$s</string>
+    <string name="day_no_reminder"> · no more reminders</string>
+    <string name="day_goal_title">Calculated goal</string>
+    <string name="day_goal_forced">Goal set by hand</string>
+    <string name="day_goal_weight">%1$d kg</string>
+    <string name="day_goal_sport">%1$d min of exercise</string>
+    <string name="day_goal_hot">hot day</string>
+    <string name="day_free">CUSTOM</string>
+    <string name="day_added">+%1$s ml logged</string>
+    <string name="day_undo">Undo</string>
+    <string name="day_overflow">Easy there. Over a litre in an hour, so I’m pausing reminders for an hour.</string>
+    <string name="day_banner_notifications">Notifications are off. Without them, no reminders.</string>
+    <string name="day_banner_action">Turn on</string>
+
+    <string name="error_empty">It has to be at least 1 ml.</string>
+    <string name="error_too_much">Over 3,000 ml in one go? Log it in a few parts.</string>
+    <string name="error_weight">Weight must be between 30 and 250 kg.</string>
+    <string name="error_goal">The goal must be between 1,000 and 6,000 ml.</string>
+    <string name="error_container">A container holds between 10 and 3,000 ml.</string>
+    <string name="error_window">Leave at least 6 hours between waking up and bedtime.</string>
+
+    <string name="sheet_free_title">Custom amount</string>
+    <string name="sheet_type_title">Drink type</string>
+    <string name="sheet_long_title">Log %1$s ml as</string>
+    <string name="sheet_add">ADD</string>
+    <string name="sheet_effective">counts as %1$d%%</string>
+
+    <string name="streak_days_label">DAYS\nIN A ROW</string>
+    <string name="streak_next_prefix">Next milestone: </string>
+    <string name="streak_days_short">%1$d d</string>
+    <string name="streak_next_chest"> · chest</string>
+    <string name="streak_all_caps">Every milestone done.</string>
+    <string name="streak_best">Best: %1$d d</string>
+    <string name="streak_freezes">Freezes equipped: %1$d/2</string>
+
+    <string name="stats_week">Week</string>
+    <string name="stats_month">Month</string>
+    <string name="stats_average">avg. %1$s ml</string>
+    <string name="stats_success">%1$d of %2$d days on target</string>
+    <string name="stats_this_week">This week</string>
+    <string name="stats_this_month">This month</string>
+    <string name="stats_today">Today</string>
+    <string name="stats_empty">Nothing logged yet.</string>
+    <string name="stats_edit_title">Edit drink</string>
+    <string name="stats_edit_time">Time</string>
+    <string name="stats_edit_volume">Volume (ml)</string>
+    <string name="stats_deleted">Drink deleted</string>
+    <string name="stats_delete">Delete</string>
+
+    <string name="save">SAVE</string>
+    <string name="cancel">Cancel</string>
+    <string name="continue_label">CONTINUE</string>
+    <string name="claim">CLAIM</string>
+
+    <string name="shop_chest_title">STREAK CHEST</string>
+    <string name="shop_chest_progress">%1$d / 7 days</string>
+    <string name="shop_chest_hint">Gems + a shot at a rare skin</string>
+    <string name="shop_chest_ready">Chest ready</string>
+    <string name="shop_chest_ready_hint">Tap to open it</string>
+    <string name="shop_freeze_title">Streak freeze</string>
+    <string name="shop_freeze_desc">Covers 1 missed day · %1$d/2 equipped</string>
+    <string name="shop_skins">Skins</string>
+    <string name="shop_see_all">%1$d / 12 · see all</string>
+    <string name="shop_not_enough">You need %1$d more gems.</string>
+    <string name="shop_full">You already have 2 freezes equipped.</string>
+    <string name="shop_bought">It’s yours.</string>
+    <string name="shop_freeze_bought">Freeze equipped.</string>
+
+    <string name="skins_title">SKINS</string>
+    <string name="skins_collection">Collection</string>
+    <string name="skins_count">%1$d / 12</string>
+    <string name="skin_equipped">Equipped</string>
+    <string name="skin_owned">Owned</string>
+    <string name="skin_chest">Chest</string>
+    <string name="skin_streak_chest">%1$d-day chest</string>
+    <string name="skin_streak">%1$d-day streak</string>
+
+    <string-array name="skin_names">
+        <item>Classic</item>
+        <item>Cap</item>
+        <item>Beanie</item>
+        <item>Bow tie</item>
+        <item>Glasses</item>
+        <item>Headphones</item>
+        <item>Ninja</item>
+        <item>Pirate</item>
+        <item>Frost</item>
+        <item>Neon</item>
+        <item>Crown</item>
+        <item>Angel</item>
+    </string-array>
+
+    <string-array name="rarity_names">
+        <item>Common</item>
+        <item>Rare</item>
+        <item>Epic</item>
+        <item>Legendary</item>
+    </string-array>
+
+    <string-array name="drink_names">
+        <item>Water</item>
+        <item>Sparkling water</item>
+        <item>Tea</item>
+        <item>Coffee</item>
+        <item>Milk</item>
+        <item>Juice</item>
+        <item>Soda</item>
+    </string-array>
+
+    <string-array name="container_names">
+        <item>GLASS</item>
+        <item>BOTTLE</item>
+        <item>FLASK</item>
+    </string-array>
+
+    <string-array name="weekday_initials">
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
+
+    <string name="profile_settings">Settings</string>
+    <string name="settings_weight">Weight</string>
+    <string name="settings_kg">%1$d kg</string>
+    <string name="settings_wake">Wake up</string>
+    <string name="settings_bed">Bedtime</string>
+    <string name="settings_containers">Containers</string>
+    <string name="settings_goal">Goal</string>
+    <string name="settings_goal_auto">Auto · %1$s ml</string>
+    <string name="settings_goal_forced">Fixed · %1$s ml</string>
+    <string name="settings_goal_auto_button">Auto</string>
+    <string name="settings_goal_force_button">Fixed</string>
+    <string name="settings_sport">Exercise today</string>
+    <string name="settings_minutes">%1$d min</string>
+    <string name="settings_hot">Hot day</string>
+    <string name="settings_hot_desc">+400 ml for today</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_vibration">Vibration</string>
+    <string name="settings_progress">Live tracker</string>
+    <string name="settings_progress_desc">A pinned notification showing what’s left to drink. Android 16 only.</string>
+    <string name="settings_progress_unavailable">Needs Android 16.</string>
+    <string name="settings_exact">Exact alarms</string>
+    <string name="settings_exact_on">Allowed. Reminders arrive on time.</string>
+    <string name="settings_exact_off">Not allowed. Reminders may show up a few minutes late. Tap to allow.</string>
+    <string name="settings_battery">Samsung battery</string>
+    <string name="settings_battery_desc">Open H2eau’s settings, then Battery, and pick “Unrestricted”.</string>
+    <string name="settings_reset">Reset</string>
+    <string name="settings_reset_desc">Wipes everything and restarts the setup.</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_test_sent">One notification of each type is on its way.</string>
+    <string name="reset_title">Erase everything?</string>
+    <string name="reset_body">History, streak, gems and skins will be deleted. There’s no undo.</string>
+    <string name="reset_confirm">ERASE</string>
+
+    <string name="onb_weight_title">How much do you weigh?</string>
+    <string name="onb_weight_body">It’s used to work out your goal. Nothing leaves your phone.</string>
+    <string name="onb_sleep_title">Your schedule</string>
+    <string name="onb_sleep_body">Reminders stay between your wake-up time and one hour before bed.</string>
+    <string name="onb_containers_title">Your containers</string>
+    <string name="onb_containers_body">What you usually fill up. You can change them later in your profile.</string>
+    <string name="onb_permissions_title">Reminders</string>
+    <string name="onb_permissions_body">For your drop to nudge you, H2eau needs to send notifications and ring on time.</string>
+    <string name="onb_notif_button">ALLOW NOTIFICATIONS</string>
+    <string name="onb_notif_done">Notifications allowed</string>
+    <string name="onb_exact_button">ALLOW EXACT ALARMS</string>
+    <string name="onb_exact_done">Exact alarms allowed</string>
+    <string name="onb_samsung_title">One last thing</string>
+    <string name="onb_samsung_body">One UI puts background apps to sleep. Open H2eau’s settings, then Battery, and pick “Unrestricted”.</string>
+    <string name="onb_samsung_button">OPEN SETTINGS</string>
+    <string name="onb_next">CONTINUE</string>
+    <string name="onb_start">LET’S GO</string>
+    <string name="onb_goal_preview">Goal: %1$s ml a day</string>
+
+    <string name="event_goal_title">GOAL\nREACHED</string>
+    <string name="event_goal_body">Your drop is proud of you. Streak: %1$s.</string>
+    <string name="event_milestone_title">%1$d DAYS</string>
+    <string name="event_milestone_body">In a row. Nobody can stop you.</string>
+    <string name="event_chest_label">%1$d-DAY CHEST</string>
+    <string name="event_chest_closed">TAP THE CHEST</string>
+    <string name="event_chest_open">OPEN</string>
+    <string name="event_gems">gems</string>
+    <string name="event_skin_new">%1$s skin · new</string>
+    <string name="event_freeze_title">STREAK\nSAVED</string>
+    <string name="event_freeze_body">A freeze melted to cover the missed day. Streak: %1$s.</string>
+    <string name="event_lost_title">STREAK\nLOST</string>
+    <string name="event_lost_body">%1$s, gone. Back to zero.</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_reminders_desc">Reminders to drink during the day.</string>
+    <string name="channel_streak">Streak in danger</string>
+    <string name="channel_streak_desc">In the evening, when your streak is about to drop.</string>
+    <string name="channel_rewards">Rewards</string>
+    <string name="channel_rewards_desc">Goal reached, chests ready.</string>
+    <string name="channel_progress">Tracker</string>
+    <string name="channel_progress_desc">The pinned notification with what’s left to drink.</string>
+
+    <string name="notif_action_add">+%1$s ml</string>
+    <string name="notif_action_snooze">In 15 min</string>
+    <string name="notif_confirm_title">+%1$s ml logged</string>
+    <string name="notif_confirm_body">%1$s ml to go.</string>
+    <string name="notif_confirm_done">Goal reached. Nice one.</string>
+    <string name="notif_progress_title">%1$s ml to go</string>
+    <string name="notif_progress_text">%1$s drunk of %2$s ml</string>
+
+    <string-array name="notif_on_track_titles">
+        <item>Time for a sip.</item>
+        <item>Your drop is thirsty.</item>
+        <item>Quick glass?</item>
+    </string-array>
+    <string-array name="notif_on_track_bodies">
+        <item>{suggere} ml and we’re done here.</item>
+        <item>A glass takes 20 seconds.</item>
+        <item>{reste} ml left for today.</item>
+    </string-array>
+    <string-array name="notif_slightly_behind_titles">
+        <item>Your drop is starting to crack.</item>
+        <item>We said every hour.</item>
+        <item>Are you drinking air or what?</item>
+    </string-array>
+    <string-array name="notif_slightly_behind_bodies">
+        <item>{reste} ml to go. One glass, right now?</item>
+        <item>Just saying.</item>
+        <item>{suggere} ml. Now.</item>
+    </string-array>
+    <string-array name="notif_far_behind_titles">
+        <item>It’s drying up fast.</item>
+        <item>I’m not going to beg.</item>
+        <item>The Sahara says hi.</item>
+    </string-array>
+    <string-array name="notif_far_behind_bodies">
+        <item>{reste} ml to catch up and the day is slipping away.</item>
+        <item>Okay, I will. Drink {suggere} ml, please.</item>
+        <item>You still have {reste} ml to go.</item>
+    </string-array>
+    <string-array name="notif_streak_titles">
+        <item>It’s stopped moving.</item>
+        <item>{streakDays}. For {reste} ml.</item>
+        <item>Last call.</item>
+    </string-array>
+    <string-array name="notif_streak_bodies">
+        <item>Your streak of {streakDays} ends at midnight. {reste} ml left.</item>
+        <item>You’re really giving up now?</item>
+        <item>After that, it’s back to zero.</item>
+    </string-array>
+    <string-array name="notif_ignored_titles">
+        <item>These reminders don’t seem to work.</item>
+    </string-array>
+    <string-array name="notif_ignored_bodies">
+        <item>I’ll stop sending them. Or not.</item>
+    </string-array>
+    <string-array name="notif_goal_titles">
+        <item>Goal reached.</item>
+    </string-array>
+    <string-array name="notif_goal_bodies">
+        <item>Your drop is proud of you. Streak: {streakDays}.</item>
+    </string-array>
+    <string-array name="notif_chest_titles">
+        <item>Chest ready.</item>
+    </string-array>
+    <string-array name="notif_chest_bodies">
+        <item>7 days in a row. Come open it.</item>
+    </string-array>
+
+    <string name="widget_small_desc">Your drop and what’s left to drink.</string>
+    <string name="widget_large_desc">The tank, your drop and what’s left to drink.</string>
+    <string name="widget_left">ml to drink</string>
+    <string name="widget_done">Goal reached</string>
+</resources>

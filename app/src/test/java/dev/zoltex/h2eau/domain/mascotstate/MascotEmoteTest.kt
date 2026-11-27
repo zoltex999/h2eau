@@ -38,12 +38,4 @@ class MascotEmoteTest {
         assertFalse(MascotEmotes.hasFlame(6))
         assertTrue(MascotEmotes.hasFlame(7))
     }
-
-    @Test
-    fun countdownToMidnightOnlyWhenTheStreakIsAtRiskInTheEvening() {
-        assertEquals(150, MascotEmotes.minutesBeforeMidnight(21 * 60 + 30, streak = 4, reached = false))
-        assertNull(MascotEmotes.minutesBeforeMidnight(19 * 60, streak = 4, reached = false))
-        assertNull(MascotEmotes.minutesBeforeMidnight(21 * 60, streak = 4, reached = true))
-        assertNull(MascotEmotes.minutesBeforeMidnight(21 * 60, streak = 0, reached = false))
-    }
 }

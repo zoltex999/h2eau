@@ -207,7 +207,7 @@ private fun SkinGrid(viewModel: MainViewModel, snapshot: TodaySnapshot, skins: L
     buying?.let { skin ->
         ConfirmDialog(
             title = names[skin.ordinal],
-            body = "${formatMl(skin.price ?: 0)} gems",
+            body = stringResource(R.string.chip_gems, skin.price ?: 0),
             confirm = "${formatMl(skin.price ?: 0)} ◆",
             onConfirm = {
                 buying = null

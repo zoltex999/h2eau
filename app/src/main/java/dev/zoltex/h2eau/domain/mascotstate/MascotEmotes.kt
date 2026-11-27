@@ -1,7 +1,6 @@
 package dev.zoltex.h2eau.domain.mascotstate
 
 import dev.zoltex.h2eau.domain.rhythm.DayWindow
-import dev.zoltex.h2eau.domain.scheduler.MessageTones
 
 enum class Emote { SLEEP, HEART, ALERT }
 
@@ -16,7 +15,4 @@ object MascotEmotes {
     }
 
     fun hasFlame(streak: Int): Boolean = streak >= FLAME_STREAK
-
-    fun minutesBeforeMidnight(minuteOfDay: Int, streak: Int, reached: Boolean): Int? =
-        if (!reached && streak > 0 && minuteOfDay >= MessageTones.STREAK_DANGER_HOUR * 60) 1440 - minuteOfDay else null
 }

@@ -20,6 +20,21 @@ android {
         versionName = "1.0"
     }
 
+    flavorDimensions += "language"
+    productFlavors {
+        create("fr") {
+            dimension = "language"
+        }
+        create("en") {
+            dimension = "language"
+            applicationIdSuffix = ".en"
+        }
+        create("de") {
+            dimension = "language"
+            applicationIdSuffix = ".de"
+        }
+    }
+
     buildFeatures {
         compose = true
     }
