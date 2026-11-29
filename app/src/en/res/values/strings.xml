@@ -14,6 +14,7 @@
 
     <string name="day_left_label">STILL TO DRINK</string>
     <string name="unit_ml">ml</string>
+    <string name="unit_kg">kg</string>
     <string name="day_drunk_of">%1$s drunk of %2$s ml</string>
     <string name="day_percent">%1$d%%</string>
     <string name="day_next_reminder"> · reminder %1$s</string>

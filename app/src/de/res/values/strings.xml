@@ -14,6 +14,7 @@
 
     <string name="day_left_label">NOCH ZU TRINKEN</string>
     <string name="unit_ml">ml</string>
+    <string name="unit_kg">kg</string>
     <string name="day_drunk_of">%1$s von %2$s ml getrunken</string>
     <string name="day_percent">%1$d %%</string>
     <string name="day_next_reminder"> · Erinnerung %1$s</string>

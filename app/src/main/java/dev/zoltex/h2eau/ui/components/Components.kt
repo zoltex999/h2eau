@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import dev.zoltex.h2eau.R
@@ -180,7 +181,7 @@ fun AccentButton(text: String, modifier: Modifier = Modifier, enabled: Boolean =
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .offset(y = drop)
+                .offset { IntOffset(0, drop.roundToPx()) }
                 .clip(RoundedCornerShape(14.dp))
                 .background(fill)
                 .padding(vertical = 18.dp),
@@ -248,7 +249,7 @@ fun Toggle(checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Uni
     ) {
         Box(
             Modifier
-                .offset(x = knob)
+                .offset { IntOffset(knob.roundToPx(), 0) }
                 .size(20.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(if (enabled) H2Colors.White else H2Colors.GreyDim),

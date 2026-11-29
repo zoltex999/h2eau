@@ -12,6 +12,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -62,10 +63,8 @@ private fun DrawScope.fitCell(columns: Int, rows: Int): Float =
     floor(min(size.width / columns, size.height / rows)).coerceAtLeast(1f)
 
 @Composable
-fun PixelGrid(rows: List<String>, modifier: Modifier = Modifier, locked: Boolean = false) {
-    val pixels = remember(rows, locked) {
-        MascotRenderer.grid(rows).map { if (locked) it.copy(color = MascotRenderer.locked(it.color)) else it }
-    }
+fun PixelGrid(rows: List<String>, modifier: Modifier = Modifier) {
+    val pixels = remember(rows) { MascotRenderer.grid(rows) }
     val columns = rows.maxOf { it.length }
     Canvas(modifier) {
         val cell = fitCell(columns, rows.size)
@@ -151,8 +150,8 @@ fun Mascot(
         label = "sweat",
     )
     var blink by remember { mutableStateOf(false) }
-    var happyUntil by remember { mutableStateOf(0L) }
-    var now by remember { mutableStateOf(0L) }
+    var happyUntil by remember { mutableLongStateOf(0L) }
+    var now by remember { mutableLongStateOf(0L) }
     val jump = remember { Animatable(0f) }
     val shake = remember { Animatable(0f) }
     val splash = remember { Animatable(1f) }

@@ -264,7 +264,7 @@ private fun SettingDialog(
                 var text by remember { mutableStateOf(settings.weightKg.toString()) }
                 Text(stringResource(R.string.settings_weight), style = H2Type.Title)
                 Spacer(Modifier.height(16.dp))
-                NumberField(text, { text = it }, Modifier.fillMaxWidth(), suffix = "kg")
+                NumberField(text, { text = it }, Modifier.fillMaxWidth(), suffix = stringResource(R.string.unit_kg))
                 DialogFooter(error) {
                     val value = text.toIntOrNull() ?: 0
                     if (Limits.isWeightValid(value)) onSave { it.copy(weightKg = value) } else error = R.string.error_weight

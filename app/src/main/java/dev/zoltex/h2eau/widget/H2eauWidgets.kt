@@ -48,7 +48,7 @@ private val CompactPadding = 8.dp
 private val Gap = 12.dp
 private val CompactHeight = 90.dp
 
-private class WidgetData(
+private class WidgetScene(
     val level: Float,
     val look: MascotLook,
     val emote: Emote?,
@@ -74,7 +74,7 @@ class H2eauWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val snapshot = context.container.repository.snapshot()
         val minute = snapshot.now.hour * 60 + snapshot.now.minute
-        val data = WidgetData(
+        val scene = WidgetScene(
             level = snapshot.waterLevel,
             look = MascotLook.forMood(snapshot.inventory.equipped, snapshot.mood),
             emote = MascotEmotes.emote(snapshot.mood, snapshot.settings.window, minute),
@@ -86,7 +86,7 @@ class H2eauWidget : GlanceAppWidget() {
         )
         provideContent {
             val size = LocalSize.current
-            if (size.height - Padding * 2 < CompactHeight) CompactContent(data, size.width, size.height) else FullContent(data, size.width, size.height)
+            if (size.height - Padding * 2 < CompactHeight) CompactContent(scene, size.width, size.height) else FullContent(scene, size.width, size.height)
         }
     }
 }
@@ -99,7 +99,7 @@ private fun frame(padding: Dp) = GlanceModifier
     .clickable(actionStartActivity<MainActivity>())
 
 @Composable
-private fun FullContent(data: WidgetData, width: Dp, height: Dp) {
+private fun FullContent(scene: WidgetScene, width: Dp, height: Dp) {
     val innerHeight = height - Padding * 2
     val innerWidth = width - Padding * 2
     val tankWidth = minOf(innerHeight * 0.42f, innerWidth * 0.34f)
@@ -108,7 +108,7 @@ private fun FullContent(data: WidgetData, width: Dp, height: Dp) {
     val mascotHeight = innerHeight - textHeight
     Row(modifier = frame(Padding), verticalAlignment = Alignment.CenterVertically) {
         Image(
-            provider = ImageProvider(data.tank(tankWidth, innerHeight)),
+            provider = ImageProvider(scene.tank(tankWidth, innerHeight)),
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = GlanceModifier.size(tankWidth, innerHeight),
@@ -122,14 +122,14 @@ private fun FullContent(data: WidgetData, width: Dp, height: Dp) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Image(
-                provider = ImageProvider(data.mascot(rightWidth, mascotHeight)),
+                provider = ImageProvider(scene.mascot(rightWidth, mascotHeight)),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = GlanceModifier.size(rightWidth, mascotHeight),
             )
             Image(
-                provider = ImageProvider(data.amount(rightWidth, textHeight)),
-                contentDescription = "${data.remaining} ${data.unit}",
+                provider = ImageProvider(scene.amount(rightWidth, textHeight)),
+                contentDescription = "${scene.remaining} ${scene.unit}",
                 contentScale = ContentScale.Fit,
                 modifier = GlanceModifier
                     .width(rightWidth)
@@ -140,7 +140,7 @@ private fun FullContent(data: WidgetData, width: Dp, height: Dp) {
 }
 
 @Composable
-private fun CompactContent(data: WidgetData, width: Dp, height: Dp) {
+private fun CompactContent(scene: WidgetScene, width: Dp, height: Dp) {
     val innerHeight = height - CompactPadding * 2
     val innerWidth = width - CompactPadding * 2
     val tankWidth = innerHeight * 0.42f
@@ -148,22 +148,22 @@ private fun CompactContent(data: WidgetData, width: Dp, height: Dp) {
     val textWidth = innerWidth - tankWidth - mascotWidth - Gap
     Row(modifier = frame(CompactPadding), verticalAlignment = Alignment.CenterVertically) {
         Image(
-            provider = ImageProvider(data.tank(tankWidth, innerHeight)),
+            provider = ImageProvider(scene.tank(tankWidth, innerHeight)),
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = GlanceModifier.size(tankWidth, innerHeight),
         )
         Spacer(GlanceModifier.width(Gap / 2))
         Image(
-            provider = ImageProvider(data.mascot(mascotWidth, innerHeight)),
+            provider = ImageProvider(scene.mascot(mascotWidth, innerHeight)),
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = GlanceModifier.size(mascotWidth, innerHeight),
         )
         Spacer(GlanceModifier.width(Gap / 2))
         Image(
-            provider = ImageProvider(data.amount(textWidth, innerHeight * 0.7f)),
-            contentDescription = "${data.remaining} ${data.unit}",
+            provider = ImageProvider(scene.amount(textWidth, innerHeight * 0.7f)),
+            contentDescription = "${scene.remaining} ${scene.unit}",
             contentScale = ContentScale.Fit,
             modifier = GlanceModifier.size(textWidth, innerHeight * 0.7f),
         )

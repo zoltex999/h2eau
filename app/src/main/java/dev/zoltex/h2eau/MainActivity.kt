@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.BLACK), SystemBarStyle.dark(Color.BLACK))
         super.onCreate(savedInstanceState)
-        handle(intent)
+        readTabRequest(intent)
         setContent {
             H2eauTheme {
                 H2eauRoot(viewModel, dayRequests)
@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handle(intent)
+        readTabRequest(intent)
     }
 
     override fun onResume() {
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
         viewModel.onStart()
     }
 
-    private fun handle(intent: Intent?) {
+    private fun readTabRequest(intent: Intent?) {
         if (intent?.getStringExtra(EXTRA_TAB) == TAB_DAY) dayRequests.value = System.currentTimeMillis()
     }
 

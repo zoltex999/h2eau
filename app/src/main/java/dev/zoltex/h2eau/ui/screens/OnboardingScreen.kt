@@ -92,14 +92,14 @@ fun OnboardingScreen(viewModel: MainViewModel) {
         if (granted) reaction = Reaction(ReactionKind.QUARTER, System.nanoTime())
     }
 
-    fun go(next: Int) {
+    fun goTo(next: Int) {
         error = null
         step = next
         haptics.light()
         reaction = Reaction(if (next == STEPS - 1) ReactionKind.GOAL else ReactionKind.SIP, System.nanoTime())
     }
 
-    BackHandler(enabled = step > 0) { go(step - 1) }
+    BackHandler(enabled = step > 0) { goTo(step - 1) }
 
     Column(
         Modifier
@@ -146,7 +146,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                 when (current) {
                     0 -> {
                         Heading(R.string.onb_weight_title, R.string.onb_weight_body)
-                        NumberField(weight, { weight = it }, Modifier.fillMaxWidth(), suffix = "kg")
+                        NumberField(weight, { weight = it }, Modifier.fillMaxWidth(), suffix = stringResource(R.string.unit_kg))
                         weight.toIntOrNull()?.takeIf(Limits::isWeightValid)?.let {
                             Spacer(Modifier.height(10.dp))
                             Text(stringResource(R.string.onb_goal_preview, formatMl(GoalCalculator.baseMl(it))), style = H2Type.Small.copy(color = H2Colors.Accent))
@@ -218,13 +218,13 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                 .padding(vertical = 16.dp),
         ) {
             when (step) {
-                0 -> if (weight.toIntOrNull()?.let(Limits::isWeightValid) == true) go(1) else error = R.string.error_weight
-                1 -> if (DayWindow(wake, bed).awakeMinutes >= Limits.MIN_AWAKE_MINUTES) go(2) else error = R.string.error_window
+                0 -> if (weight.toIntOrNull()?.let(Limits::isWeightValid) == true) goTo(1) else error = R.string.error_weight
+                1 -> if (DayWindow(wake, bed).awakeMinutes >= Limits.MIN_AWAKE_MINUTES) goTo(2) else error = R.string.error_window
                 STEPS - 1 -> {
                     haptics.strong()
                     viewModel.completeOnboarding(weight.toInt(), wake, bed, listOf(first, second, third))
                 }
-                else -> go(step + 1)
+                else -> goTo(step + 1)
             }
         }
     }

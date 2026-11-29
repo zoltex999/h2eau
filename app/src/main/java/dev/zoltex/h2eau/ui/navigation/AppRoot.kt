@@ -39,7 +39,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -103,7 +103,7 @@ fun H2eauRoot(viewModel: MainViewModel, dayRequests: StateFlow<Long>) {
     var reaction by remember { mutableStateOf<Reaction?>(null) }
     var snack by remember { mutableStateOf<Snack?>(null) }
     val haptics = rememberHaptics()
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
@@ -115,10 +115,10 @@ fun H2eauRoot(viewModel: MainViewModel, dayRequests: StateFlow<Long>) {
                         ReactionKind.QUARTER -> haptics.confirm()
                         ReactionKind.GOAL, ReactionKind.OVERFLOW -> haptics.strong()
                     }
-                    snack = Snack(System.nanoTime(), context.getString(R.string.day_added, formatMl(effect.volumeMl)), effect.intakeId)
+                    snack = Snack(System.nanoTime(), resources.getString(R.string.day_added, formatMl(effect.volumeMl)), effect.intakeId)
                 }
                 is UiEffect.Toast -> {
-                    val text = effect.argument?.let { context.getString(effect.message, it) } ?: context.getString(effect.message)
+                    val text = effect.argument?.let { resources.getString(effect.message, it) } ?: resources.getString(effect.message)
                     snack = Snack(System.nanoTime(), text, null)
                 }
             }
