@@ -13,6 +13,7 @@ L'objectif du jour est calculé à partir du profil, les rappels s'adaptent au r
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
 ![Hors ligne](https://img.shields.io/badge/hors%20ligne-100%25-black)
+[![Licence](https://img.shields.io/badge/licence-PolyForm%20NC-lightgrey)](LICENSE.md)
 
 https://github.com/user-attachments/assets/a9f1e9c7-4fb5-4875-bfcf-20ed06dbc77d
 
