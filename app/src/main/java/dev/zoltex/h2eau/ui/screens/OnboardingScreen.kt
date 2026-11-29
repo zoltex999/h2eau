@@ -3,6 +3,7 @@ package dev.zoltex.h2eau.ui.screens
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
@@ -50,6 +51,8 @@ import dev.zoltex.h2eau.domain.goal.GoalCalculator
 import dev.zoltex.h2eau.domain.goal.Limits
 import dev.zoltex.h2eau.domain.mascotstate.MascotMood
 import dev.zoltex.h2eau.domain.rhythm.DayWindow
+import dev.zoltex.h2eau.ui.AppLanguage
+import dev.zoltex.h2eau.ui.LanguagePicker
 import dev.zoltex.h2eau.ui.MainViewModel
 import dev.zoltex.h2eau.ui.components.AccentButton
 import dev.zoltex.h2eau.ui.components.GhostButton
@@ -65,13 +68,15 @@ import dev.zoltex.h2eau.ui.theme.H2Colors
 import dev.zoltex.h2eau.ui.theme.H2Motion
 import dev.zoltex.h2eau.ui.theme.H2Type
 
-private const val STEPS = 5
+private const val STEPS = 6
 
 @Composable
 fun OnboardingScreen(viewModel: MainViewModel) {
     val context = LocalContext.current
+    val activity = LocalActivity.current
     val haptics = rememberHaptics()
     var step by rememberSaveable { mutableIntStateOf(0) }
+    var language by remember { mutableStateOf(AppLanguage.current(context)) }
     var weight by rememberSaveable { mutableStateOf("70") }
     var wake by rememberSaveable { mutableIntStateOf(7 * 60) }
     var bed by rememberSaveable { mutableIntStateOf(23 * 60) }
@@ -145,6 +150,13 @@ fun OnboardingScreen(viewModel: MainViewModel) {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 when (current) {
                     0 -> {
+                        Heading(R.string.onb_language_title, R.string.onb_language_body)
+                        LanguagePicker(language) { tag ->
+                            language = tag
+                            activity?.let { AppLanguage.select(it, tag) }
+                        }
+                    }
+                    1 -> {
                         Heading(R.string.onb_weight_title, R.string.onb_weight_body)
                         NumberField(weight, { weight = it }, Modifier.fillMaxWidth(), suffix = stringResource(R.string.unit_kg))
                         weight.toIntOrNull()?.takeIf(Limits::isWeightValid)?.let {
@@ -152,7 +164,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                             Text(stringResource(R.string.onb_goal_preview, formatMl(GoalCalculator.baseMl(it))), style = H2Type.Small.copy(color = H2Colors.Accent))
                         }
                     }
-                    1 -> {
+                    2 -> {
                         Heading(R.string.onb_sleep_title, R.string.onb_sleep_body)
                         Text(stringResource(R.string.settings_wake), style = H2Type.Label)
                         Spacer(Modifier.height(8.dp))
@@ -162,7 +174,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                         Spacer(Modifier.height(8.dp))
                         Stepper(formatMinutes(bed), { bed = Math.floorMod(bed - 15, 1440) }, { bed = Math.floorMod(bed + 15, 1440) }, Modifier.fillMaxWidth())
                     }
-                    2 -> {
+                    3 -> {
                         Heading(R.string.onb_containers_title, R.string.onb_containers_body)
                         val names = stringArrayResource(R.array.container_names)
                         listOf(first to { v: Int -> first = v }, second to { v: Int -> second = v }, third to { v: Int -> third = v })
@@ -178,7 +190,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                                 Spacer(Modifier.height(12.dp))
                             }
                     }
-                    3 -> {
+                    4 -> {
                         Heading(R.string.onb_permissions_title, R.string.onb_permissions_body)
                         PermissionButton(
                             done = notificationsAllowed,
@@ -218,8 +230,8 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                 .padding(vertical = 16.dp),
         ) {
             when (step) {
-                0 -> if (weight.toIntOrNull()?.let(Limits::isWeightValid) == true) goTo(1) else error = R.string.error_weight
-                1 -> if (DayWindow(wake, bed).awakeMinutes >= Limits.MIN_AWAKE_MINUTES) goTo(2) else error = R.string.error_window
+                1 -> if (weight.toIntOrNull()?.let(Limits::isWeightValid) == true) goTo(2) else error = R.string.error_weight
+                2 -> if (DayWindow(wake, bed).awakeMinutes >= Limits.MIN_AWAKE_MINUTES) goTo(3) else error = R.string.error_window
                 STEPS - 1 -> {
                     haptics.strong()
                     viewModel.completeOnboarding(weight.toInt(), wake, bed, listOf(first, second, third))

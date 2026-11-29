@@ -15,6 +15,7 @@ import dev.zoltex.h2eau.notif.ReminderCoordinator
 import dev.zoltex.h2eau.notif.ReminderScheduler
 import dev.zoltex.h2eau.notif.builder.NotificationFactory
 import dev.zoltex.h2eau.notif.channels.NotificationChannels
+import dev.zoltex.h2eau.ui.AppLanguage
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
@@ -22,6 +23,10 @@ import java.time.ZoneId
 class H2eauApp : Application() {
 
     val container: AppContainer by lazy { AppContainer(this) }
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(AppLanguage.wrap(base))
+    }
 
     override fun onCreate() {
         super.onCreate()

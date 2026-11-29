@@ -305,4 +305,9 @@
     <string name="stats_vs_last_week">%1$s vs la semaine dernière</string>
     <string name="stats_days_vs">%1$d jours réussis (semaine dernière : %2$d)</string>
     <string name="stats_no_last_week">Pas encore de données sur la semaine dernière.</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_de" translatable="false">Deutsch</string>
+    <string name="onb_language_title">Ta langue</string>
+    <string name="onb_language_body">Tu pourras la changer plus tard dans les réglages du téléphone.</string>
 </resources>

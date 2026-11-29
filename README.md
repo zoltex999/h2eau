@@ -2,51 +2,47 @@
 
 # H2eau
 
-**Une petite goutte en pixel art qui vit dans ton téléphone et te rappelle de boire. Elle craquelle quand tu oublies, elle saute de joie quand tu bois.**
+**Application Android de rappels d'hydratation, entièrement locale.**
 
-Pas de compte, pas de serveur, pas d'accès Internet : tout reste sur ton téléphone.
+Aucun compte, aucun serveur, aucune permission Internet : les données restent sur l'appareil.
 
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
-![100 % local](https://img.shields.io/badge/donn%C3%A9es-100%25%20local-6EC1FF)
-![FR EN DE](https://img.shields.io/badge/langues-FR%20%7C%20EN%20%7C%20DE-black)
+![Version](https://img.shields.io/badge/version-1.0.0-6EC1FF)
+![Langues](https://img.shields.io/badge/langues-FR%20%7C%20EN%20%7C%20DE-black)
 
-<img src="cuve-v2-1-ecrans.png" width="760" alt="Les écrans de H2eau : la cuve, la streak et la boutique">
+<img src="cuve-v2-1-ecrans.png" width="760" alt="Écrans de H2eau : suivi du jour, série et boutique">
 
 </div>
 
 ---
 
-## Pourquoi
+## Fonctionnalités
 
-Les applis pour boire de l'eau sont soit tristes, soit bourrées de pubs. H2eau emprunte ce qui marche chez Duolingo (une mascotte qui réagit, une streak, des coffres) et l'applique à un seul geste : boire un verre.
+- **Objectif quotidien** calculé à partir du poids, de l'activité physique et de la température.
+- **Rappels adaptatifs** : fréquence ajustée selon l'avance ou le retard, aucune notification pendant la nuit.
+- **Saisie depuis la notification** sans ouvrir l'application.
+- **Série, gels et coffres** pour encourager la régularité.
+- **Mascotte personnalisable** avec 12 apparences.
+- **Statistiques** hebdomadaires et mensuelles, avec comparaison à la semaine précédente.
+- **Widgets** pour l'écran d'accueil et suivi dans la Now Bar sous Android 16.
+- **Trois langues** : français, anglais et allemand, choisies au premier lancement.
 
-## Ce qu'elle fait
+## Installation
 
-- 💧 **La cuve** : elle est pleine au réveil et se vide à chaque verre. Ton objectif vient de ton poids, de ton sport du jour et de la chaleur.
-- 🔔 **Des rappels qui s'adaptent** : plus rapprochés quand tu prends du retard, repoussés si tu viens de boire, et jamais la nuit.
-- 😤 **Des notifs pince-sans-rire** : « Le Sahara t'envoie ses salutations. » Tu notes +250 ou +500 ml sans ouvrir l'app.
-- 🔥 **Streak, gels et coffres** : un coffre tous les 7 jours, une roue gratuite chaque jour, des gels pour sauver un jour raté.
-- 🎩 **12 skins** pour la goutte : casquette, couronne, néon, ange… Elle s'endort le soir et lâche une émote de temps en temps.
-- 📊 **Stats** : semaine, mois, ton rythme du jour face à l'idéal et la comparaison avec la semaine dernière.
-- 🏠 **Widget** : réservoir et goutte sur l'écran d'accueil, plus le suivi dans la Now Bar sur Android 16.
-- 🌍 **Trois versions** : français, anglais et allemand, installables côte à côte.
+Téléchargez l'APK depuis la page [Releases](../../releases), ouvrez-le sur l'appareil et autorisez l'installation depuis cette source. Les mises à jour s'installent par-dessus la version existante sans perte de données.
 
-## Installer
-
-Récupère l'APK, ouvre-le sur ton téléphone et autorise l'installation d'applis inconnues. Les mises à jour s'installent par-dessus sans perdre tes données.
-
-## Compiler
+## Compilation
 
 ```powershell
 .\gradlew.bat assembleDebug
 ```
 
-Pour la release signée, copie `keystore.properties.example` en `keystore.properties` (jamais commité), remplis-le, puis :
+Pour une version release signée, copiez `keystore.properties.example` en `keystore.properties` (exclu du dépôt), renseignez-le, puis :
 
 ```powershell
 .\gradlew.bat assembleRelease
 ```
 
-Tests : `.\gradlew.bat testDebugUnitTest`.
+Tests unitaires : `.\gradlew.bat testDebugUnitTest`.

@@ -1,5 +1,6 @@
 package dev.zoltex.h2eau
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -8,6 +9,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import dev.zoltex.h2eau.ui.AppLanguage
 import dev.zoltex.h2eau.ui.MainViewModel
 import dev.zoltex.h2eau.ui.navigation.H2eauRoot
 import dev.zoltex.h2eau.ui.theme.H2eauTheme
@@ -17,6 +19,10 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels { MainViewModel.factory(container) }
     private val dayRequests = MutableStateFlow(0L)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.BLACK), SystemBarStyle.dark(Color.BLACK))

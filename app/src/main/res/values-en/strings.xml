@@ -305,4 +305,6 @@
     <string name="stats_vs_last_week">%1$s vs last week</string>
     <string name="stats_days_vs">%1$d days on target (last week: %2$d)</string>
     <string name="stats_no_last_week">No data from last week yet.</string>
+    <string name="onb_language_title">Your language</string>
+    <string name="onb_language_body">You can change it later in your phone settings.</string>
 </resources>

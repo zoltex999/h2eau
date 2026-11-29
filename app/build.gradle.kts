@@ -47,21 +47,6 @@ android {
         }
     }
 
-    flavorDimensions += "language"
-    productFlavors {
-        create("fr") {
-            dimension = "language"
-        }
-        create("en") {
-            dimension = "language"
-            applicationIdSuffix = ".en"
-        }
-        create("de") {
-            dimension = "language"
-            applicationIdSuffix = ".de"
-        }
-    }
-
     buildFeatures {
         compose = true
     }
@@ -78,19 +63,13 @@ ksp {
 }
 
 tasks.configureEach {
-    if (name.matches(Regex("pre\\w+ReleaseBuild"))) {
+    if (name.matches(Regex("pre\\w*ReleaseBuild"))) {
         doFirst {
             if (!keystoreFile.exists()) {
                 throw GradleException("keystore.properties est introuvable à la racine du projet. Copie keystore.properties.example en keystore.properties et remplis-le. Le build release ne signe jamais avec la clé debug.")
             }
         }
     }
-}
-
-tasks.register("testDebugUnitTest") {
-    group = "verification"
-    description = "Runs the JVM unit tests of every language flavor."
-    dependsOn("testFrDebugUnitTest", "testEnDebugUnitTest", "testDeDebugUnitTest")
 }
 
 dependencies {
