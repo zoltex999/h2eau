@@ -15,6 +15,10 @@ L'objectif du jour est calculé à partir du profil, les rappels s'adaptent au r
 ![Hors ligne](https://img.shields.io/badge/hors%20ligne-100%25-black)
 [![Licence](https://img.shields.io/badge/licence-PolyForm%20NC-lightgrey)](LICENSE.md)
 
+<br>
+<a href="https://github.com/zoltex999/h2eau/releases/latest/download/H2eau.apk"><img src="docs/install.svg" width="350" alt="Installer H2eau"></a>
+<br>
+
 https://github.com/user-attachments/assets/a9f1e9c7-4fb5-4875-bfcf-20ed06dbc77d
 
 </div>
@@ -42,7 +46,7 @@ Aucun compte, aucune publicité, aucune télémétrie et aucune permission Inter
 
 ## Installation
 
-1. Télécharger `H2eau-1.0.0.apk` depuis la [dernière release](https://github.com/zoltex999/h2eau/releases/latest) sur le téléphone (Android 8 ou plus récent).
+1. Télécharger `H2eau.apk` depuis la [dernière release](https://github.com/zoltex999/h2eau/releases/latest) sur le téléphone (Android 8 ou plus récent).
 2. Ouvrir le fichier et autoriser l'installation quand Android le demande.
 3. Choisir la langue, renseigner le poids et les horaires, puis autoriser les notifications.
 
