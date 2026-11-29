@@ -4,7 +4,7 @@
 
 # H2eau
 
-**Rappels d'hydratation pour Android, avec une mascotte qui réagit à ce que l'on boit.**
+**Rappels d'hydratation pour Android™, avec une mascotte qui réagit à ce que l'on boit.**
 
 L'objectif du jour est calculé à partir du profil, les rappels s'adaptent au rythme de la journée et chaque verre se note en un geste. Sans compte, sans publicité : les données restent sur l'appareil.
 
@@ -71,3 +71,5 @@ Kotlin, Jetpack Compose, Room, DataStore, Glance, AlarmManager.
 Code source sous [PolyForm Noncommercial 1.0.0](LICENSE.md) : utilisation, modification et redistribution libres, à l'exclusion de tout usage commercial. Copyright Zoltex.
 
 Polices [Unbounded](app/src/main/assets/licenses/OFL-unbounded.txt) et [Inter](app/src/main/assets/licenses/OFL-inter.txt) sous SIL Open Font License 1.1.
+
+Android est une marque de Google LLC. Le robot Android est reproduit ou modifié à partir d'une ressource créée et partagée par Google, utilisée selon les conditions de la licence [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/).
