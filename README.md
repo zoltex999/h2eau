@@ -1,18 +1,18 @@
 <div align="center">
 
+<img src="docs/icon.svg" width="96" alt="Icône H2eau">
+
 # H2eau
 
-**Application Android de rappels d'hydratation, entièrement locale.**
+**Rappels d'hydratation pour Android, avec une mascotte qui réagit à ce que l'on boit.**
 
-Aucun compte, aucun serveur, aucune permission Internet : les données restent sur l'appareil.
+L'objectif du jour est calculé à partir du profil, les rappels s'adaptent au rythme de la journée et chaque verre se note en un geste. Sans compte, sans publicité : les données restent sur l'appareil.
 
+[![Version](https://img.shields.io/github/v/release/zoltex999/h2eau?label=version&color=6EC1FF)](https://github.com/zoltex999/h2eau/releases)
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.0.0-6EC1FF)
-![Langues](https://img.shields.io/badge/langues-FR%20%7C%20EN%20%7C%20DE-black)
-
-<img src="cuve-v2-1-ecrans.png" width="760" alt="Écrans de H2eau : suivi du jour, série et boutique">
+![Hors ligne](https://img.shields.io/badge/hors%20ligne-100%25-black)
 
 </div>
 
@@ -20,29 +20,49 @@ Aucun compte, aucun serveur, aucune permission Internet : les données restent s
 
 ## Fonctionnalités
 
-- **Objectif quotidien** calculé à partir du poids, de l'activité physique et de la température.
-- **Rappels adaptatifs** : fréquence ajustée selon l'avance ou le retard, aucune notification pendant la nuit.
-- **Saisie depuis la notification** sans ouvrir l'application.
-- **Série, gels et coffres** pour encourager la régularité.
-- **Mascotte personnalisable** avec 12 apparences.
-- **Statistiques** hebdomadaires et mensuelles, avec comparaison à la semaine précédente.
-- **Widgets** pour l'écran d'accueil et suivi dans la Now Bar sous Android 16.
-- **Trois langues** : français, anglais et allemand, choisies au premier lancement.
+<table>
+<tr><td width="56" align="center"><img src="docs/icons/goal.svg" width="32" alt=""></td><td><b>Objectif quotidien</b><br>Calculé à partir du poids, puis ajusté selon l'activité physique et la chaleur du jour.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/bell.svg" width="32" alt=""></td><td><b>Rappels adaptatifs</b><br>Plus rapprochés en cas de retard, repoussés après un verre, et suspendus pendant la nuit.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/quick.svg" width="32" alt=""></td><td><b>Saisie depuis la notification</b><br>Les contenants favoris s'ajoutent directement depuis le rappel, sans ouvrir l'application.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/streak.svg" width="32" alt=""></td><td><b>Série, gels et coffres</b><br>Un coffre tous les 7 jours d'affilée et des gels pour protéger la série un jour manqué.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/mascot.svg" width="32" alt=""></td><td><b>Mascotte</b><br>Une goutte en pixel art qui change d'état selon l'hydratation, avec 12 apparences à débloquer.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/stats.svg" width="32" alt=""></td><td><b>Statistiques</b><br>Vue hebdomadaire et mensuelle, rythme du jour comparé à l'idéal et à la semaine précédente.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/widget.svg" width="32" alt=""></td><td><b>Widgets</b><br>Deux widgets d'écran d'accueil avec le niveau de la cuve, et un suivi dans la Now Bar sous Android 16.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/globe.svg" width="32" alt=""></td><td><b>Langues</b><br>Français, anglais et allemand, choisis au premier lancement puis dans les réglages du téléphone.</td></tr>
+</table>
+
+## Confidentialité
+
+<img src="docs/icons/lock.svg" width="32" alt="" align="left">
+
+Aucun compte, aucune publicité, aucune télémétrie et aucune permission Internet. Permissions demandées : notifications, alarmes exactes, démarrage du téléphone (pour reprogrammer les rappels) et vibration.
 
 ## Installation
 
-Téléchargez l'APK depuis la page [Releases](../../releases), ouvrez-le sur l'appareil et autorisez l'installation depuis cette source. Les mises à jour s'installent par-dessus la version existante sans perte de données.
+1. Télécharger `H2eau-1.0.0.apk` depuis la [dernière release](https://github.com/zoltex999/h2eau/releases/latest) sur le téléphone (Android 8 ou plus récent).
+2. Ouvrir le fichier et autoriser l'installation quand Android le demande.
+3. Choisir la langue, renseigner le poids et les horaires, puis autoriser les notifications.
+
+Une nouvelle version s'installe par-dessus la précédente sans perte de données. L'app ne se met jamais à jour automatiquement.
 
 ## Compilation
+
+Prérequis : JDK 17 ou supérieur et SDK Android 37.2.
 
 ```powershell
 .\gradlew.bat assembleDebug
 ```
 
-Pour une version release signée, copiez `keystore.properties.example` en `keystore.properties` (exclu du dépôt), renseignez-le, puis :
-
 ```powershell
-.\gradlew.bat assembleRelease
+.\gradlew.bat testDebugUnitTest
 ```
 
-Tests unitaires : `.\gradlew.bat testDebugUnitTest`.
+Pour un APK release, copier `keystore.properties.example` en `keystore.properties` (ignoré par git) et y renseigner la clé de signature. Sans ce fichier, `assembleRelease` refuse de signer. Conserver la même clé et incrémenter `versionCode` permet d'installer les mises à jour sans perte de données.
+
+## Stack technique
+
+Kotlin, Jetpack Compose, Room, DataStore, Glance, AlarmManager.
+
+## Licences
+
+Polices [Unbounded](app/src/main/assets/licenses/OFL-unbounded.txt) et [Inter](app/src/main/assets/licenses/OFL-inter.txt) sous SIL Open Font License 1.1.
