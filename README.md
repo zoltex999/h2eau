@@ -67,4 +67,6 @@ Kotlin, Jetpack Compose, Room, DataStore, Glance, AlarmManager.
 
 ## Licences
 
+Code source sous [PolyForm Noncommercial 1.0.0](LICENSE.md) : utilisation, modification et redistribution libres, à l'exclusion de tout usage commercial. Copyright Zoltex.
+
 Polices [Unbounded](app/src/main/assets/licenses/OFL-unbounded.txt) et [Inter](app/src/main/assets/licenses/OFL-inter.txt) sous SIL Open Font License 1.1.
