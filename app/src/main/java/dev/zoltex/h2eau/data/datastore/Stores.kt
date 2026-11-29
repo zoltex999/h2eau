@@ -1,6 +1,7 @@
 package dev.zoltex.h2eau.data.datastore
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -15,8 +16,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 
-private val Context.settingsDataStore by preferencesDataStore("settings")
-private val Context.runtimeDataStore by preferencesDataStore("runtime")
+val Context.settingsDataStore by preferencesDataStore("settings")
+val Context.runtimeDataStore by preferencesDataStore("runtime")
 
 data class UserSettings(
     val weightKg: Int = 70,
@@ -40,7 +41,7 @@ data class UserSettings(
     fun hotOn(date: LocalDate): Boolean = hotDayDate == date.toString()
 }
 
-class SettingsStore(private val context: Context) {
+class SettingsStore(private val store: DataStore<Preferences>) {
 
     private object Keys {
         val WEIGHT = intPreferencesKey("weight")
@@ -58,16 +59,16 @@ class SettingsStore(private val context: Context) {
         val ONBOARDED = booleanPreferencesKey("onboarded")
     }
 
-    val settings: Flow<UserSettings> = context.settingsDataStore.data.map { it.read() }
+    val settings: Flow<UserSettings> = store.data.map { it.read() }
 
     suspend fun current(): UserSettings = settings.first()
 
     suspend fun update(transform: (UserSettings) -> UserSettings) {
-        context.settingsDataStore.edit { it.write(transform(it.read())) }
+        store.edit { it.write(transform(it.read())) }
     }
 
     suspend fun clear() {
-        context.settingsDataStore.edit { it.clear() }
+        store.edit { it.clear() }
     }
 
     private fun Preferences.read(): UserSettings {
@@ -117,7 +118,7 @@ data class RuntimeState(
     val lastWheelDate: String? = null,
 )
 
-class RuntimeStore(private val context: Context) {
+class RuntimeStore(private val store: DataStore<Preferences>) {
 
     private object Keys {
         val IGNORED = intPreferencesKey("ignored")
@@ -129,16 +130,16 @@ class RuntimeStore(private val context: Context) {
         val LAST_WHEEL = stringPreferencesKey("last_wheel")
     }
 
-    val state: Flow<RuntimeState> = context.runtimeDataStore.data.map { it.read() }
+    val state: Flow<RuntimeState> = store.data.map { it.read() }
 
     suspend fun current(): RuntimeState = state.first()
 
     suspend fun update(transform: (RuntimeState) -> RuntimeState) {
-        context.runtimeDataStore.edit { it.write(transform(it.read())) }
+        store.edit { it.write(transform(it.read())) }
     }
 
     suspend fun clear() {
-        context.runtimeDataStore.edit { it.clear() }
+        store.edit { it.clear() }
     }
 
     private fun Preferences.read() = RuntimeState(

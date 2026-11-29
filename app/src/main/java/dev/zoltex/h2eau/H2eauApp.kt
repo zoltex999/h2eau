@@ -6,6 +6,8 @@ import android.content.Context
 import android.os.Bundle
 import dev.zoltex.h2eau.data.datastore.RuntimeStore
 import dev.zoltex.h2eau.data.datastore.SettingsStore
+import dev.zoltex.h2eau.data.datastore.runtimeDataStore
+import dev.zoltex.h2eau.data.datastore.settingsDataStore
 import dev.zoltex.h2eau.data.repository.HydrationRepository
 import dev.zoltex.h2eau.data.room.H2eauDatabase
 import dev.zoltex.h2eau.notif.Feedback
@@ -61,7 +63,7 @@ private object DeviceClock : Clock() {
 
 class AppContainer(context: Context) {
     private val app = context.applicationContext
-    val repository = HydrationRepository(H2eauDatabase.create(app), SettingsStore(app), RuntimeStore(app), DeviceClock)
+    val repository = HydrationRepository(H2eauDatabase.create(app), SettingsStore(app.settingsDataStore), RuntimeStore(app.runtimeDataStore), DeviceClock)
     val reminders = ReminderCoordinator(app, repository, ReminderScheduler(app), NotificationFactory(app), Feedback(app))
 
     init {

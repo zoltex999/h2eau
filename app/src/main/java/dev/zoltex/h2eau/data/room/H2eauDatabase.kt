@@ -8,7 +8,7 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [IntakeEntity::class, DayRecordEntity::class, InventoryEntity::class, WalletEntity::class],
     version = 1,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class H2eauDatabase : RoomDatabase() {
     abstract fun intakeDao(): IntakeDao
