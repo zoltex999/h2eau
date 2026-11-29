@@ -80,14 +80,14 @@ class NotificationFactory(private val context: Context) {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun content(layout: Int, title: String, body: String, mascot: Bitmap) =
+    private fun contentView(layout: Int, title: String, body: String, mascot: Bitmap) =
         RemoteViews(context.packageName, layout).apply {
             setTextViewText(R.id.notif_title, title)
             setTextViewText(R.id.notif_body, body)
             setImageViewBitmap(R.id.notif_mascot, mascot)
         }
 
-    private fun base(channel: String, title: String, body: String, look: MascotLook): NotificationCompat.Builder {
+    private fun builder(channel: String, title: String, body: String, look: MascotLook): NotificationCompat.Builder {
         val mascot = MascotBitmap.render(look)
         return NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_stat_drop)
@@ -96,14 +96,14 @@ class NotificationFactory(private val context: Context) {
             .setContentText(body)
             .setLargeIcon(mascot)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(content(R.layout.notif_collapsed, title, body, mascot))
-            .setCustomBigContentView(content(R.layout.notif_expanded, title, body, mascot))
+            .setCustomContentView(contentView(R.layout.notif_collapsed, title, body, mascot))
+            .setCustomBigContentView(contentView(R.layout.notif_expanded, title, body, mascot))
             .setContentIntent(openApp())
             .setAutoCancel(true)
     }
 
     fun reminder(channel: String, title: String, body: String, look: MascotLook, containers: List<Int>): Notification =
-        base(channel, title, body, look)
+        builder(channel, title, body, look)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .addAction(0, context.getString(R.string.notif_action_add, formatMl(containers[0])), action(ActionReceiver.ACTION_ADD, containers[0], 10))
@@ -114,7 +114,7 @@ class NotificationFactory(private val context: Context) {
     fun confirmation(volumeMl: Int, remainingMl: Int, look: MascotLook): Notification {
         val body = if (remainingMl == 0) context.getString(R.string.notif_confirm_done)
         else context.getString(R.string.notif_confirm_body, formatMl(remainingMl))
-        return base(NotificationChannels.REMINDERS, context.getString(R.string.notif_confirm_title, formatMl(volumeMl)), body, look)
+        return builder(NotificationChannels.REMINDERS, context.getString(R.string.notif_confirm_title, formatMl(volumeMl)), body, look)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setOnlyAlertOnce(true)
             .setTimeoutAfter(CONFIRMATION_TIMEOUT_MILLIS)
@@ -122,7 +122,7 @@ class NotificationFactory(private val context: Context) {
     }
 
     fun reward(title: String, body: String, look: MascotLook): Notification =
-        base(NotificationChannels.REWARDS, title, body, look)
+        builder(NotificationChannels.REWARDS, title, body, look)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
@@ -134,7 +134,7 @@ class NotificationFactory(private val context: Context) {
             .setProgressSegments(listOf(Notification.ProgressStyle.Segment(goal).setColor(ACCENT)))
             .setProgress(snapshot.drunkMl.coerceIn(0, goal))
             .setProgressTrackerIcon(Icon.createWithBitmap(MascotBitmap.render(look, 96, background = false)))
-        return Notification.Builder(context, NotificationChannels.PROGRESS)
+        val builder = Notification.Builder(context, NotificationChannels.PROGRESS)
             .setSmallIcon(R.drawable.ic_stat_drop)
             .setColor(ACCENT)
             .setContentTitle(accentTitle(context.getString(R.string.notif_progress_title, formatMl(snapshot.remainingMl))))
@@ -143,9 +143,9 @@ class NotificationFactory(private val context: Context) {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setStyle(style)
-            .setRequestPromotedOngoing(true)
-            .setShortCriticalText("${formatMl(snapshot.remainingMl)} ${context.getString(R.string.unit_ml)}")
-            .build()
+        builder.setShortCriticalText("${formatMl(snapshot.remainingMl)} ${context.getString(R.string.unit_ml)}")
+        if (Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1) builder.setRequestPromotedOngoing(true)
+        return builder.build()
     }
 
     @SuppressLint("MissingPermission")
