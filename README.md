@@ -19,7 +19,7 @@ L'objectif du jour est calculé à partir du profil, les rappels s'adaptent au r
 <a href="https://github.com/zoltex999/h2eau/releases/latest/download/H2eau.apk"><img src="docs/install.svg" width="350" alt="Installer H2eau"></a>
 <br>
 
-https://github.com/user-attachments/assets/a9f1e9c7-4fb5-4875-bfcf-20ed06dbc77d
+<img src="docs/store/strip.png" width="100%" alt="Boire assez chaque jour avec des rappels et un objectif calculé, statistiques de la semaine et du rythme du jour, série avec coffres et apparences à débloquer">
 
 </div>
 
